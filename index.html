@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngân Hàng Trắc Nghiệm Vật Lý 2-3</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-bg: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header chuẩn phong cách Azota */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      background: #fff;
+      color: #1e3a8a;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title h1 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .brand-title p {
+      font-size: 13.5px;
+      opacity: 0.9;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-box.urgent {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-submit {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background: #059669;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Trang chọn chủ đề (giữ nguyên phong cách bản trước đó) */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero-banner {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-info h2 {
+      font-size: 22px;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .hero-info p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.18s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+      border-color: #93c5fd;
+    }
+
+    .topic-card.highlight {
+      border: 2px solid #f59e0b;
+      background: linear-gradient(to bottom right, #fffbeb, #ffffff);
+    }
+
+    .topic-card.highlight-mock {
+      border: 2px solid #2563eb;
+      background: linear-gradient(to bottom right, #eff6ff, #ffffff);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .topic-card.highlight .topic-badge {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .topic-card.highlight-mock .topic-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .topic-card h3 {
+      font-size: 18.5px;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .topic-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .topic-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .count-pill {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .progress-mini {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Khu vực làm bài */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .palette-sidebar {
+        position: static !important;
+      }
+    }
+
+    .mode-notice {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-filter-bar {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      scroll-margin-top: 84px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .q-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .flag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .exercise-part {
+      margin: 7px 0;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .exercise-prompt {
+      font-size: 17.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .essay-answer-label {
+      display: block;
+      margin: 16px 0 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .essay-answer {
+      display: block;
+      width: 100%;
+      min-height: 120px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .essay-answer:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: "Consolas", "Monaco", monospace;
+      font-size: 15px;
+      margin: 10px 0 14px 0;
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.12s ease;
+      background: #fff;
+    }
+
+    .formula-image {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    .q-text .formula-image,
+    .code-block .formula-image {
+      max-width: min(100%, 360px);
+      max-height: 1.7em;
+      object-fit: contain;
+    }
+
+    .option-item .formula-image {
+      max-width: min(100%, 320px);
+      max-height: 1.8em;
+      object-fit: contain;
+    }
+
+    .option-item:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+
+    .option-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .opt-letter {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14.5px;
+      flex-shrink: 0;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .option-item.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .option-item.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .opt-text {
+      font-size: 16.5px;
+      line-height: 1.5;
+      padding-top: 2px;
+    }
+
+    /* Bảng câu hỏi bên phải */
+    .palette-sidebar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 82px;
+      max-height: calc(100vh - 100px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .palette-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .palette-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .p-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .p-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .p-btn.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .p-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .p-btn.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .p-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    /* =====================================================================
+     CHẾ ĐỘ THI THỬ 50 CÂU (body.mock-exam-theme):
+     Chỉ áp dụng giao diện tối giản, không màu mè khi vào làm đề thi thử!
+     ===================================================================== */
+    body.mock-exam-theme {
+      --primary: #1e293b;
+      --primary-hover: #0f172a;
+      --primary-bg: #f1f5f9;
+      --bg: #f4f6f8;
+    }
+
+    body.mock-exam-theme .topbar {
+      background: #1e293b;
+      box-shadow: none;
+      border-bottom: 1px solid #0f172a;
+    }
+
+    body.mock-exam-theme .brand-logo {
+      color: #1e293b;
+      border-radius: 4px;
+    }
+
+    body.mock-exam-theme .timer-box {
+      background: #334155;
+      border-radius: 4px;
+    }
+
+    body.mock-exam-theme .timer-box.urgent {
+      background: #991b1b;
+    }
+
+    body.mock-exam-theme .btn {
+      border-radius: 4px;
+      transition: none;
+    }
+
+    body.mock-exam-theme .btn-white {
+      color: #1e293b;
+    }
+
+    body.mock-exam-theme .btn-submit {
+      background: #16a34a;
+    }
+
+    body.mock-exam-theme .search-filter-bar,
+    body.mock-exam-theme .question-card,
+    body.mock-exam-theme .palette-sidebar {
+      border-radius: 6px;
+      box-shadow: none;
+      border-color: #d1d5db;
+    }
+
+    body.mock-exam-theme .search-input,
+    body.mock-exam-theme .q-num,
+    body.mock-exam-theme .q-tag,
+    body.mock-exam-theme .flag-btn,
+    body.mock-exam-theme .option-item,
+    body.mock-exam-theme .p-btn {
+      border-radius: 4px;
+    }
+
+    body.mock-exam-theme .q-num {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    body.mock-exam-theme .code-block {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    body.mock-exam-theme .option-item {
+      border-width: 1px;
+      transition: none;
+    }
+
+    body.mock-exam-theme .option-item:hover {
+      border-color: #9ca3af;
+      background: #f9fafb;
+    }
+
+    body.mock-exam-theme .option-item.selected {
+      border-color: #1e293b;
+      background: #f1f5f9;
+    }
+
+    body.mock-exam-theme .option-item.selected .opt-letter {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    body.mock-exam-theme .p-btn.answered {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    /* Modal kết quả */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    body.mock-exam-theme .modal-box {
+      border-radius: 6px;
+      box-shadow: none;
+      border: 1px solid #d1d5db;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--primary-bg);
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+      border: 4px solid var(--primary);
+    }
+
+    .score-circle .big {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .score-circle .small {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .res-stat {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .res-stat .val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .res-stat .lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">KTCT</div>
+      <div class="brand-title">
+        <h1 id="headerTitle">Ngân Hàng Trắc Nghiệm Vật Lý 2-3</h1>
+        <p id="headerSub">Ngân hàng 354 câu hỏi Vật lý 2-3</p>
+      </div>
+    </div>
+    <div class="topbar-actions" id="examTopActions" style="display:none;">
+      <div class="timer-box" id="timerBox"><span id="timerLabel">⏱</span> <span id="timerDisplay">00:00</span></div>
+      <button class="btn btn-white" onclick="backToHome()">← Chọn chủ đề</button>
+      <button class="btn btn-submit" id="btnSubmitExam" onclick="confirmAndSubmit()">Nộp bài</button>
+    </div>
+  </header>
+
+  <!-- TRANG CHỌN CHỦ ĐỀ -->
+  <main class="container" id="homeView">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>Luyện Thi Trắc Nghiệm Kinh Tế Chính Trị Mác - Lênin</h2>
+        <p>Ngân hàng câu hỏi Vật lý 2-3 gồm 354 câu theo 9 chủ đề.</p>
+      </div>
+      <div class="hero-controls">
+        <label class="toggle-label">
+          <input type="checkbox" id="optInstantCheck" checked />
+          <span>Chấm ngay khi chọn</span>
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="optShuffleQ" />
+          <span>Trộn thứ tự câu hỏi</span>
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="optShuffleOpt" />
+          <span>Trộn đáp án A/B/C/D</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="topics-grid" id="topicsGrid"></div>
+  </main>
+
+  <!-- KHU VỰC LÀM BÀI -->
+  <main class="container hidden" id="examView">
+    <div class="exam-layout">
+      <div>
+        <div class="mode-notice hidden" id="mockExamNotice">
+          <span><b>Chế độ Thi thật (50 câu ngẫu nhiên - 45 phút):</b> Đáp án chỉ hiển thị sau khi bấm <b>Nộp bài</b>
+            hoặc hết giờ.</span>
+          <button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="generateNewMock50()">Đổi đề
+            50 câu khác</button>
+        </div>
+        <div class="mode-notice hidden" id="essayNotice">
+          Bài tự luận chưa có đáp án nên chưa được chấm và không tính điểm. Lời giải bạn nhập sẽ được lưu trên thiết bị.
+        </div>
+        <div class="search-filter-bar">
+          <input type="text" class="search-input" id="searchInput"
+            placeholder="Tìm nhanh nội dung câu hỏi hoặc từ khóa..." oninput="renderQuestions()" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-outline" id="filterAllBtn" onclick="setFilter('all')">Tất cả</button>
+            <button class="btn btn-outline" id="filterUnansBtn" onclick="setFilter('unanswered')">Chưa làm</button>
+            <button class="btn btn-outline" id="filterWrongBtn" onclick="setFilter('wrong')">Câu sai</button>
+            <button class="btn btn-outline" id="retryWrongTopBtn" style="color:var(--danger); border-color:#fca5a5;"
+              onclick="retryWrongQuestions()">🔄 Làm lại câu sai</button>
+            <button class="btn btn-outline" id="filterFlagBtn" onclick="setFilter('flagged')">Đánh dấu</button>
+          </div>
+        </div>
+        <div id="questionsContainer"></div>
+      </div>
+
+      <aside class="palette-sidebar">
+        <div class="palette-header">
+          <h3 id="paletteTopicName">Danh sách câu hỏi</h3>
+          <div class="stats-row">
+            <span>Đã làm: <b id="statDone">0</b>/<b id="statTotal">0</b></span>
+            <span id="statCorrectWrap">Đúng: <b id="statCorrect" style="color:var(--success)">0</b></span>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--primary)"></i> Đã chọn</span>
+            <span><i class="dot" style="background:var(--success)"></i> Đúng</span>
+            <span><i class="dot" style="background:var(--danger)"></i> Sai</span>
+            <span><i class="dot" style="background:#f59e0b"></i> Đánh dấu</span>
+          </div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+          <button class="btn btn-outline"
+            style="width:100%; justify-content:center; color:var(--danger); border-color:#fca5a5;"
+            onclick="retryWrongQuestions()">🔄 Làm lại các câu sai</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" style="flex:1; justify-content:center;" id="btnResetTopic"
+              onclick="resetCurrentTopic()">Làm lại từ đầu</button>
+            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="confirmAndSubmit()">Nộp
+              bài</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL KẾT QUẢ -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-box">
+      <div class="score-circle">
+        <span class="big" id="resScore10">0.0</span>
+        <span class="small">Thang điểm 10</span>
+      </div>
+      <h2 style="margin-bottom:4px;">Kết Quả Bài Làm</h2>
+      <p style="color:var(--muted); font-size:13.5px;" id="resTopicLabel"></p>
+      <div class="result-grid">
+        <div class="res-stat">
+          <div class="val" style="color:var(--success)" id="resRight">0</div>
+          <div class="lbl">Số câu đúng</div>
+        </div>
+        <div class="res-stat">
+          <div class="val" style="color:var(--danger)" id="resWrong">0</div>
+          <div class="lbl">Số câu sai</div>
+        </div>
+        <div class="res-stat">
+          <div class="val" style="color:var(--muted)" id="resSkip">0</div>
+          <div class="lbl">Chưa làm</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="closeModal();">Xem chi tiết</button>
+        <button class="btn btn-outline" onclick="closeModal(); setFilter('wrong');">Xem câu
+          sai</button>
+        <button class="btn btn-outline" onclick="closeModal(); retryWrongQuestions();">🔄 Làm lại câu
+          sai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ANSWER_KEYS = {
+      vl_a: 'c d b c a a a d b a a b d c a b a b b d c d a a d b a c a c c b a a,b b c a b a b b c d a d a c'.split(' '),
+      vl_b: 'c c d a a,b c d c d d d d a b c b d c a a c c d d c a a a c b d d c d c c c a b b d d d c c b b a'.split(' '),
+      vl_c: 'a d c c d d a b c d b a a c c a d a b a a b a c a a'.split(' '),
+      vl_d: 'c b d a a d d d a b b c d c d a d a c d a b b d a c a b'.split(' '),
+      vl_e: 'c c d c d a c c b c b c'.split(' '),
+      vl_f: 'd a a d c b b c a a c b a b b c a a a d d d d d a b c a c a a c c a a c b b d c d c b b a d b'.split(' '),
+      vl_g: 'b a d a d d c b c c a,c'.split(' '),
+      vl_h: 'a b d c c a a d a d'.split(' ')
+    };
+
+    const QUESTIONS = [{"id":1,"g":1,"c":1,"t":"vl_a","q":"Sự hình thành dao động điện từ tự do trong mạch dao động LC là do hiện tượng nào sau đây ?","o":["Cộng hưởng điện","Phát xạ electron","Tự cảm","Cảm ứng điện từ"],"a":null},{"id":2,"g":1,"c":2,"t":"vl_a","q":"Chu kì dao động điện từ riêng T 0 của dao động điện từ điều hòa được xác định bởi hệ thức nào sau đây ?","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_d1e5a5cb.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_51b52cbe.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_240a7766.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_2ddc3996.gif}}"],"a":null},{"id":3,"g":1,"c":3,"t":"vl_a","q":"Tần số của dao động điện từ điều hòa được xác định bởi hệ thức nào sau đây ?","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_9093b15b.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_e7275d5c.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_d9d31773.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_72d2acc0.gif}}"],"a":null},{"id":4,"g":1,"c":4,"t":"vl_a","q":"Trong mạch dao động điện từ điều hòa ....","o":["Điện trở R # 0","Điện dung của tụ điện C = 0","Điện trở R = 0","Hệ số tự cảm của cuộn dây L = 0"],"a":null},{"id":5,"g":1,"c":5,"t":"vl_a","q":"Kết luận nào sau đây ĐÚNG khi nói về dao động điện từ điều hòa trong mạch LC","o":["Cả ba kết luận đều đúng.","Đó là quá trình biến đổi tuần hoàn của điện tích trên hai bản tụ điện.","Đó là quá trình chuyển hóa tuần hoàn giữa năng lượng điện trường và năng lượng từ trường.","Đó là quá trình biến đổi tuần hoàn của cường độ dòng điện."],"a":null},{"id":6,"g":1,"c":6,"t":"vl_a","q":"Trong dao động điện từ điều hòa ...","o":["Cường độ dòng điện tức thời biến thiên tuần hoàn với thời gian theo hàm sin hoặc hàm cosin.","Biên độ của cường độ dòng điện biến thiên tuần hoàn với thời gian theo hàm sin hoặc hàm cosin.","Biên độ của cường độ dòng điện biến thiên theo thời gian theo hàm mũ.","Cường độ dòng điện tức thời biến thiên theo thời gian theo hàm mũ."],"a":null},{"id":7,"g":1,"c":7,"t":"vl_a","q":"Câu nào sau đây ĐÚNG ?","o":["Biên độ là giá trị cực đại của li độ.","Li độ là giá trị cực tiểu của biên độ.","Li độ là giá trị cực đại của biên độ.","Biên độ là giá trị cực tiểu của li độ."],"a":null},{"id":8,"g":1,"c":8,"t":"vl_a","q":"Câu nào sau đây SAI khi nói về dao động điện từ điều hòa ?","o":["Tần số góc chỉ phụ thuộc vào các yếu tố riêng của mạch là C và L.","Biên độ của cường độ dòng điện không thay đổi theo thời gian.","Cường độ dòng điện tức thời thay đổi theo thời gian theo hàm sin hoặc hàm cosin.","Biên độ của cường độ dòng điện giảm dần theo thời gian theo hàm mũ."],"a":null},{"id":9,"g":1,"c":9,"t":"vl_a","q":"Câu nào sau đây ĐÚNG khi nói về dao động điện từ điều hòa ?","o":["Cường độ dòng điện tức thời giảm dần theo thời gian theo hàm mũ.","Biên độ của cường độ dòng điện không thay đổi theo thời gian.","Cường độ dòng điện tức thời không thay đổi theo thời gian.","Biên độ của cường độ dòng điện giảm dần theo thời gian theo hàm mũ."],"a":null},{"id":10,"g":1,"c":10,"t":"vl_a","q":"Phương trình nào sau đây KHÔNG PHẢI là phương trình của dao động điện từ điều hòa trong mạch dao động LC?","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_2cab89ee.gif}} cos(ωt+φ)","i = I 0 cos ωt","u = U 0 cos(ωt+φ)","q = Q 0 sin ωt"],"a":null},{"id":11,"g":1,"c":11,"t":"vl_a","q":"Trong mạch dao động điện từ điều hòa, dòng điện biến thiên theo phương trình i=I 0 cos(ωt+φ). Hãy chỉ ra câu nào sau đây SAI.","o":["cos(ωt+φ) là pha của dao động","i là li độ (giá trị tức thời) của dao động","I 0 là biên độ dao động","ω là tần số góc của dao động"],"a":null},{"id":12,"g":1,"c":12,"t":"vl_a","q":"Điện dung của tụ điện là...","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_53b80826.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_53954616.gif}}","C = QU","{{FORMULA:Trắc nghiệm A. Dao động_html_f968511b.gif}}"],"a":null},{"id":13,"g":1,"c":13,"t":"vl_a","q":"Trong mạch dao động điện từ tắt dần ....","o":["Hệ số tự cảm của cuộn dây L = 0","Điện dung của tụ điện C = 0","Điện trở R = 0","Điện trở R # 0"],"a":null},{"id":14,"g":1,"c":14,"t":"vl_a","q":"Điều kiện để có cộng hưởng điện là","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_bf9c85a1.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_bc72dbe.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_e8adacaa.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_91a7abb3.gif}}"],"a":null},{"id":15,"g":1,"c":15,"t":"vl_a","q":"Câu nào sau đây SAI ?","o":["Điện trở R của mạch dao động.","Điện dung C của mạch dao động.","Hệ số tự cảm L của mạch dao động.","Tần số góc của nguồn kích thích."],"a":null},{"id":16,"g":1,"c":16,"t":"vl_a","q":"Câu nào sau đây ĐÚNG ?","o":["Giá trị tức thời của dòng điện cưỡng bức đạt giá trị cực tiểu.","Biên độ của dòng điện cưỡng bức đạt giá trị cực đại.","Biên độ của dòng điện cưỡng bức đạt giá trị cực tiểu.","Giá trị tức thời của dòng điện cưỡng bức đạt giá trị cực đại."],"a":null},{"id":17,"g":1,"c":17,"t":"vl_a","q":"Một mạch dao động gồm một cuộn cảm có hệ số tự cảm L và một tụ điện có điện dung C thực hiện dao động điện từ điều hòa. Giá trị cực đại của điện tích trên hai bản tụ điện bằng Q 0 . Giá trị cực đại của cường độ dòng điện trong mạch là:","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_d5f9e86a.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_2c202191.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_b0563c71.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_76eae322.gif}}"],"a":null},{"id":18,"g":1,"c":18,"t":"vl_a","q":"Một mạch dao động gồm một cuộn cảm có hệ số tự cảm L và một tụ điện có điện dung C thực hiện dao động điện từ điều hòa. Giá trị cực đại của hiệu điện thế giữa hai bản tụ điện bằng U 0 . Giá trị cực đại của cường độ dòng điện trong mạch là:","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_1140e446.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_620c09b6.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_8a9d500e.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_c328d912.gif}}"],"a":null},{"id":19,"g":1,"c":19,"t":"vl_a","q":"E e là năng lượng điện trường giữa hai bản tụ điện. Công thức nào sau đây sai ?","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_1bbbca74.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_1b01ca63.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_9884ad33.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_70f40133.gif}}"],"a":null},{"id":20,"g":1,"c":20,"t":"vl_a","q":"E m là năng lượng từ trường trong mạch LC. Công thức nào sau đây ĐÚNG?","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_aea7a002.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_deae1a64.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_d1c60db6.gif}}","{{FORMULA:Trắc nghiệm A. Dao động_html_6f088ea2.gif}}"],"a":null},{"id":21,"g":1,"c":21,"t":"vl_a","q":"Phương trình nào sau đây biểu diễn dao động điện từ tắt dần ?","o":["{{FORMULA:Trắc nghiệm A. Dao động_html_2157e0d3.gif}} cos ωt","{{FORMULA:Trắc nghiệm A. Dao động_html_a67b62bc.gif}} cos(ωt+φ)","{{FORMULA:Trắc nghiệm A. Dao động_html_23391b22.gif}} cos(ωt+φ)","{{FORMULA:Trắc nghiệm A. Dao động_html_309bd4ea.gif}} cos(ωt+φ)"],"a":null},{"id":22,"g":1,"c":22,"t":"vl_a","q":"Chu kì dao động tắt dần ....","o":["Nhỏ hơn chu kì dao động riêng","Bằng chu kì dao động riêng","Không phụ thuộc chu kì dao động riêng","Lớn hơn chu kì dao động riêng"],"a":null},{"id":23,"g":1,"c":23,"t":"vl_a","q":"Trong mạch dao động điện từ điều hòa LC, câu nào sau đây phát biểu đúng?","o":["Trong mạch dao động LC lí tưởng, q và i biến thiên với tần số góc ω₀; năng lượng điện trường Eₑ và năng lượng từ trường Eₘ biến thiên với tần số góc 2ω₀.","Trong mạch dao động điện từ điều hòa LC, các đại lượng q, i, E e , E m biến thiên theo thời gian với cùng tần số ω 0 và có biên độ dao động không đổi.","Nếu trong mạch có điện trở R, các đại lượng q, i, E e , E m dao động với chu kì T < T 0 và biên độ dao động không đổi.","Mạch LC sẽ dao động cộng hưởng với tần số kích thích Ω trùng với tần số riêng ω 0 của mạch. Khi đó biên độ dao động sẽ bé nhất."],"a":null},{"id":24,"g":1,"c":24,"t":"vl_a","q":"Tổng hợp hai dao động điều hòa cùng phương, cùng tần số góc cũng là một dao động điều hòa có cùng phương và cùng tần số góc với các dao động thành phần. ( {{FORMULA:Trắc nghiệm A. Dao động_html_e9f3ff6e.gif}} ).","o":["φ 2 -φ 1 =2kπ","φ 2 -φ 1 =(2k+1)π/2","φ 2 -φ 1 =kπ","φ 2 -φ 1 =(2k+1)π"],"a":null},{"id":25,"g":1,"c":25,"t":"vl_a","q":"Tổng hợp hai dao động điều hòa cùng phương, cùng tần số góc cũng là một dao động điều hòa có cùng phương và cùng tần số góc với các dao động thành phần. ( {{FORMULA:Trắc nghiệm A. Dao động_html_e9f3ff6e.gif}} ).","o":["φ 2 -φ 1 =2kπ","φ 2 -φ 1 =(2k+1)π/2","φ 2 -φ 1 =(2k-1)π/2","φ 2 -φ 1 =(2k+1)π"],"a":null},{"id":26,"g":1,"c":26,"t":"vl_a","q":"Quĩ đạo chuyển động tổng hợp của hai dao động điều hòa cùng tần số, có phương vuông góc với nhau là đường thẳng nằm trong phần tư thứ II và thứ IV, đi qua gốc tọa độ 0 khi","o":["φ 2 -φ 1 =(2k+1)π/2","φ 2 -φ 1 =(2k+1)π","φ 2 -φ 1 =(2k+1)π/2 và A 1 =A 2","φ 2 -φ 1 =2kπ"],"a":null},{"id":27,"g":1,"c":27,"t":"vl_a","q":"Quĩ đạo chuyển động tổng hợp của hai dao động điều hòa cùng tần số, có phương vuông góc với nhau là đường thẳng nằm trong phần tư thứ I và thứ III, đi qua gốc tọa độ 0 khi","o":["φ 2 -φ 1 =2kπ","φ 2 -φ 1 =(2k+1)π/2 và A 1 =A 2","φ 2 -φ 1 =(2k+1)π/2","φ 2 -φ 1 =(2k+1)π"],"a":null},{"id":28,"g":1,"c":28,"t":"vl_a","q":"Quĩ đạo chuyển động tổng hợp của hai dao động điều hòa cùng tần số, có phương vuông góc với nhau là đường êlip dạng chính tắc, khi","o":["φ 2 -φ 1 =(2k+1)π/2 và A 1 =A 2","φ 2 -φ 1 = 2kπ","φ 2 -φ 1 = (2k+1)π/2","φ 2 -φ 1 = (2k+1)π"],"a":null},{"id":29,"g":1,"c":29,"t":"vl_a","q":"Quĩ đạo chuyển động tổng hợp của hai dao động điều hòa cùng tần số, có phương vuông góc với nhau là đường tròn, khi","o":["φ 2 -φ 1 =(2k+1)π/2 và A 1 =A 2","φ 2 -φ 1 =2kπ","φ 2 -φ 1 =(2k+1)π","φ 2 -φ 1 =(2k+1)π/2"],"a":null},{"id":30,"g":1,"c":30,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 10 -3 H và một tụ điện có C = 10 -7 F. Tần số dao động của mạch là:","o":["1,6.105 Hz","6,28.105 Hz","1,6.104 Hz","6,28.104 Hz"],"a":null},{"id":31,"g":1,"c":31,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1 H và một tụ điện có C = 2,5.10 -7 F. Chu kì dao động của mạch là:","o":["12,47 ms","1,58 ms","3,14 ms","10,1 ms"],"a":null},{"id":32,"g":1,"c":32,"t":"vl_a","q":"Điện dung của tụ điện trong mạch dao động bằng 0,2 μF.","o":["0,2 H","0,5H","0,4 H","0,1 H"],"a":null},{"id":33,"g":1,"c":33,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1 H và một tụ điện có điện tích trên hai bản tụ biến thiên điều hòa theo phương trình q=5.10 -5 sin 200πt(C). Điện dung của tụ điện là","o":["2,5.10 -6 F","Một giá trị khác","4.10 -6 F","2.10 -6 F"],"a":null},{"id":34,"g":1,"c":34,"t":"vl_a","q":"Một mạch dao động mà cường độ dòng điện dao động trong mạch có biểu thức i= 10 -2 cos 2000πt (A). Hệ số tự cảm của cuộn cảm là 0,1H. Điện dung của tụ điện là","o":["0,25μF","0,25μF","Một giá trị khác","0,5 μF"],"a":null},{"id":35,"g":1,"c":35,"t":"vl_a","q":"Một mạch dao động điện từ điều hòa gồm tụ điện có điện dung C=10 -6 F và cuộn thuần cảm có hệ số tự cảm L. Hiệu điện thế giữa hai bản tụ điện biến thiên điều hòa theo phương trình u = 50 cos 1000t (V). Hệ số tự cảm của cuộn thuần cảm là","o":["Một giá trị khác","1 H","0,5 H","0,1H"],"a":null},{"id":36,"g":1,"c":36,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm và một tụ điện có C = 2,5.10 -7 F. Điện tích cực đại trên hai bản tụ Q 0 = 2,5.10 -6 C. Năng lượng điện từ của mạch là","o":["12,5.10 -6 J","1,25. 10 -6 J","Một giá trị khác","2,5.10 -5 J"],"a":null},{"id":37,"g":1,"c":37,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm và một tụ điện có C = 2.10 -6 F. Tụ được tích điện tới hiệu điện thế cực đại U 0 =150V. Năng lượng điện từ của mạch là","o":["22,5 mJ","2,25 mJ","45 mJ","Một giá trị khác"],"a":null},{"id":38,"g":1,"c":38,"t":"vl_a","q":"Hiệu điện thế cực đại giữa hai bản tụ điện của một mạch dao động bằng 5V. Điện dung của tụ bằng 2μF. Năng lượng từ trường cực đại là","o":["10 -6 J","25.10 -6 J","4.10 -6 J","Một giá trị khác"],"a":null},{"id":39,"g":1,"c":39,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1,015 H và một tụ điện có C = 2,5.10 -7 F. Điện tích cực đại trên hai bản tụ Q 0 = 2,5.10 -6 C. Dòng điện cực đại trong mạch là","o":["5 mA","1 mA","10 mA","Một giá trị khác"],"a":null},{"id":40,"g":1,"c":40,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 2.10 -2 H và một tụ điện có C = 2.10 -6 F. Tụ được tích điện tới hiệu điện thế cực đại U 0 =150V. Dòng điện cực đại trong mạch là","o":["0,015 A","1,5 A","0,15 A","Một giá trị khác"],"a":null},{"id":41,"g":1,"c":41,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1 H và một tụ điện có điện tích trên hai bản tụ biến thiên điều hòa theo phương trình q=5.10 -5 sin 200πt(C). Biểu thức của cường độ dòng điện theo thời gian là","o":["i = 10 -2 cos 200πt (A)","i = 3,14.10 -2 cos 200πt (A)","Một biểu thức khác","i = 3,14.10 -2 sin 200πt (A)"],"a":null},{"id":42,"g":1,"c":42,"t":"vl_a","q":"Một mạch dao động điện từ điều hòa gồm tụ điện có điện dung C=10 -6 F và cuộn thuần cảm có hệ số tự cảm L. Hiệu điện thế giữa hai bản tụ điện biến thiên điều hòa theo phương trình u = 50 cos 1000t (V). Năng lượng điện trường cực đại là","o":["5mJ","2,5mJ","1,25mJ","Một giá trị khác"],"a":null},{"id":43,"g":1,"c":43,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1 H và một tụ điện có điện tích trên hai bản tụ biến thiên điều hòa theo phương trình q=5.10 -5 sin 200πt(C). Năng lượng điện từ của mạch là","o":["10 J","Một giá trị khác","1 mJ","0,5 mJ"],"a":null},{"id":44,"g":1,"c":44,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1 H và một tụ điện có điện tích trên hai bản tụ biến thiên điều hòa theo phương trình q=5.10 -5 sin 200πt(C). Hiệu điện thế cực đại trên hai bản tụ là","o":["20V","Một giá trị khác","15V","10V"],"a":null},{"id":45,"g":1,"c":45,"t":"vl_a","q":"Cường độ dòng điện trong mạch dao động LC có biểu thức i=10 -2 cos2000πt (A). Hệ số tự cảm của cuộn cảm là 0,1H. Hiệu điện thế cực đại trên hai bản tụ là","o":["5,28 V","Một giá trị khác","3,14 V","6,28 V"],"a":null},{"id":46,"g":1,"c":46,"t":"vl_a","q":"Một mạch dao động điện từ điều hòa gồm tụ điện có điện dung C=10 -6 F và cuộn thuần cảm có hệ số tự cảm L. Hiệu điện thế giữa hai bản tụ điện biến thiên điều hòa theo phương trình u = 50 cos 1000t (V). Biểu thức cường độ dòng điện theo thời gian là","o":["i = - 0,05sin 1000t (A)","Một biểu thức khác","i = - 0,05sin 1000t (A)","i = - 50 sin 1000t (A)"],"a":null},{"id":47,"g":1,"c":47,"t":"vl_a","q":"Một mạch dao động điều hòa gồm một cuộn cảm có L = 1 H và một tụ điện có điện tích trên hai bản tụ biến thiên điều hòa theo phương trình q=5.10 -5 sin 200πt(C). Biểu thức của hiệu điện thế giữa hai bản của tụ điện là","o":["u = 20 sin 200πt (V)","5.10 -2 sin 200πt (V)","u = 20 cos 200πt (V)","Một biểu thức khác."],"a":null},{"id":48,"g":2,"c":1,"t":"vl_b","q":"Hiện tượng giao thoa ánh sáng chứng tỏ...","o":["Tính chất gián đoạn của ánh sáng.","Ánh sáng là một sóng dọc.","Bản chất sóng của ánh sáng","Ánh sáng là một sóng ngang."],"a":null},{"id":49,"g":2,"c":2,"t":"vl_b","q":"Giao thoa ánh sáng là hiện tượng ...","o":["Gặp nhau của hai hay nhiều sóng ánh sáng tự nhiên.","Gặp nhau của hai hay nhiều sóng ánh sáng không kết hợp.","Gặp nhau của hai hay nhiều sóng ánh sáng kết hợp.","Gặp nhau của hai hay nhiều sóng ánh sáng phân cực."],"a":null},{"id":50,"g":2,"c":3,"t":"vl_b","q":"Hai sóng ánh sáng kết hợp là","o":["Hai sóng có hiệu pha thay đổi theo thời gian.","Hai sóng có cùng tần số và hiệu quang lộ thay đổi theo thời gian.","Hai sóng khác tần số và hiệu quang lộ không thay đổi theo thời gian.","Hai sóng có hiệu pha không đổi theo thời gian."],"a":null},{"id":51,"g":2,"c":4,"t":"vl_b","q":"Biểu thức của quang lộ L giữa hai điểm cách nhau một khoảng d, trong môi trường chiết suất n là","o":["L = nd","L = vt","L = n/d","L = d/n"],"a":null},{"id":52,"g":2,"c":5,"t":"vl_b","q":"Sóng là quá trình... có 2 đáp án đúng!!","o":["Truyền pha của dao động.","Truyền dao động.","Truyền li độ của dao động.","Truyền biên độ của dao động."],"a":null},{"id":53,"g":2,"c":6,"t":"vl_b","q":"Sóng ngang là sóng ...","o":["Có phương dao động của các phần tử trùng với phương truyền sóng.","Có mặt đầu sóng là mặt phẳng.","Có phương dao động của các phần tử vuông góc với phương truyền sóng.","Có mặt đầu sóng là mặt cầu."],"a":null},{"id":54,"g":2,"c":7,"t":"vl_b","q":"Sóng dọc là sóng ...","o":["Có mặt đầu sóng là mặt phẳng.","Có phương dao động của các phần tử vuông góc với phương truyền sóng.","Có mặt đầu sóng là mặt cầu.","Có phương dao động của các phần tử trùng với phương truyền sóng."],"a":null},{"id":55,"g":2,"c":8,"t":"vl_b","q":"Bước sóng ánh sáng trong chân không bằng","o":["λ = T/c","{{FORMULA:Trắc nghiệm B. Giao thoa_html_475933cd.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_7e0e17e2.gif}}","λ = c/T"],"a":null},{"id":56,"g":2,"c":9,"t":"vl_b","q":"Cường độ sáng tại một điểm tỉ lệ ...","o":["Nghịch với biên độ dao động sáng.","Nghịch với bình phương của biên độ dao động sáng.","Thuận với biên độ dao động sáng.","Thuận với bình phương của biên độ dao động sáng tại điểm đó."],"a":null},{"id":57,"g":2,"c":10,"t":"vl_b","q":"Câu nào sau đây SAI ?","o":["Ánh sáng là sóng điện từ.","Sóng ánh sáng được biểu diễn bởi dao động của vectơ cường độ điện trường.","Ánh sáng là sóng ngang.","Sóng ánh sáng được biểu diễn bởi dao động của vectơ cường độ từ trường."],"a":null},{"id":58,"g":2,"c":11,"t":"vl_b","q":"Câu nào sau đây ĐÚNG ?","o":["Mặt trực giao là mặt phẳng vuông góc với phương dao động của sóng ánh sáng.","Mặt trực giao là mặt vuông góc với phương dao động của sóng ánh sáng.","Mặt trực giao là mặt vuông góc với các tia của một chùm sáng.","Mặt trực giao là mặt phẳng vuông góc với các tia của một chùm sáng."],"a":null},{"id":59,"g":2,"c":12,"t":"vl_b","q":"Câu nào sau đây SAI ?","o":["Nếu chùm sáng song song thì mặt trực giao là các mặt phẳng song song.","Nếu chùm sáng là đồng qui thì mặt trực giao là các mặt cầu đồng tâm.","Quang lộ của các tia sáng giữa hai mặt trực giao của một chùm sáng thì bằng nhau.","Khoảng cách của các tia sáng giữa hai mặt trực giao của một chùm sáng thì bằng nhau."],"a":null},{"id":60,"g":2,"c":13,"t":"vl_b","q":"Phương trình dao động sáng tại điểm M là {{FORMULA:Trắc nghiệm B. Giao thoa_html_15749072.gif}} .","o":["2πL/λ là pha của dao động","ω là tần số góc của dao động.","x là li độ dao động","A là biên độ dao động"],"a":null},{"id":61,"g":2,"c":14,"t":"vl_b","q":"Câu nào phát biểu SAI ?","o":["Người ta quan sát vân giao thoa của nêm không khí ở mặt trên của nêm.","Tại cạnh của nêm không khí d = 0, ta quan sát thấy vân sáng","Vân giao thoa của nêm không khí là những đoạn thẳng song song với cạnh của nêm và cách đều nhau.","Tại cạnh của nêm không khí d = 0, ta quan sát thấy vân tối."],"a":null},{"id":62,"g":2,"c":15,"t":"vl_b","q":"Nêm không khí là....","o":["Một lớp không khí hình nêm giới hạn bởi một thấu kính phẳng-lồi đặt tiếp xúc mặt phẳng với một bản thủy tinh phẳng.","Một lớp không khí hình nêm giới hạn bởi một thấu kính phẳng-lồi đặt tiếp xúc mặt lồi với một bản thủy tinh phẳng.","Một lớp không khí hình nêm giới hạn bởi hai bản thủy tinh phẳng có độ dày không đáng kể, đặt nghiêng với nhau một góc nhỏ α.","Một bản thủy tinh hình nêm có hai mặt tiếp xúc với không khí."],"a":null},{"id":63,"g":2,"c":16,"t":"vl_b","q":"φ là pha ban đầu, L là quang lộ, λ là bước sóng ánh sáng trong chân không.","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_271a9989.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_50913a38.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_5dd3069.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_95e79e30.gif}}"],"a":null},{"id":64,"g":2,"c":17,"t":"vl_b","q":"{{FORMULA:Trắc nghiệm B. Giao thoa_html_963a32cd.gif}} Điều kiện cực đại giao thoa là ...","o":["φ 2 -φ 1 =(2k+1)π/2","φ 2 -φ 1 =(2k+1)π","φ 2 -φ 1 =kπ","φ 2 -φ 1 =2kπ"],"a":null},{"id":65,"g":2,"c":18,"t":"vl_b","q":"{{FORMULA:Trắc nghiệm B. Giao thoa_html_bad6bda7.gif}} Điều kiện cực tiểu giao thoa là ...","o":["φ 2 -φ 1 =(2k-1)π/2","φ 2 -φ 1 =2kπ","φ 2 -φ 1 =(2k+1)π","φ 2 -φ 1 =(2k+1)π/2"],"a":null},{"id":66,"g":2,"c":19,"t":"vl_b","q":"Trong bức tranh giao thoa vân sáng là","o":["Tập hợp các điểm có hiệu quang lộ đến hai nguồn bằng một số nguyên lần bước sóng.","Tập hợp các điểm có hiệu quang lộ đến hai nguồn bằng một số lẻ lần nửa bước sóng.","Tập hợp các điểm có hiệu khoảng cách đến hai nguồn bằng một số lẻ lần nửa bước sóng.","Tập hợp các điểm có hiệu khoảng cách đến hai nguồn bằng một số nguyên lần bước sóng."],"a":null},{"id":67,"g":2,"c":20,"t":"vl_b","q":"Trong bức tranh giao thoa vân tối là","o":["Tập hợp các điểm có hiệu quang lộ đến hai nguồn bằng một số lẻ lần nửa bước sóng.","Tập hợp các điểm có hiệu khoảng cách đến hai nguồn bằng một số nguyên lần bước sóng.","Tập hợp các điểm có hiệu khoảng cách đến hai nguồn bằng một số lẻ lần nửa bước sóng.","Tập hợp các điểm có hiệu quang lộ đến hai nguồn bằng một số nguyên lần bước sóng."],"a":null},{"id":68,"g":2,"c":21,"t":"vl_b","q":"Trong thí nghiệm giao thoa khe Young, {{FORMULA:Trắc nghiệm B. Giao thoa_html_a39128c2.gif}} là khoảng cách giữa hai khe, D là khoảng cách từ mặt phẳng khe đến màn, {{FORMULA:Trắc nghiệm B. Giao thoa_html_c777ac63.gif}} là bước sóng ánh sáng đơn sắc, y là khoảng cách từ điểm M đến điểm O (vân sáng trung tâm). Khoảng vân được tính theo công thức:","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_d82c28bd.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_5d818010.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_544f30bb.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_ea910a0c.gif}}"],"a":null},{"id":69,"g":2,"c":22,"t":"vl_b","q":"Hệ thống khe Young được đặt trong chân không (hoặc trong không khí), {{FORMULA:Trắc nghiệm B. Giao thoa_html_f8a044b0.gif}} là khoảng cách giữa hai khe, D là khoảng cách từ mặt phẳng khe đến màn, {{FORMULA:Trắc nghiệm B. Giao thoa_html_5c093889.gif}} là bước sóng ánh sáng đơn sắc, y là khoảng cách từ điểm M đến điểm O (vân sáng trung tâm). Hiệu khoảng cách từ một điểm trên màn đến hai nguồn được tính theo công thức:","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_757e3fd7.gif}} {{FORMULA:Trắc nghiệm B. Giao thoa_html_e4b8719a.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_a5a91168.gif}} {{FORMULA:Trắc nghiệm B. Giao thoa_html_621dc198.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_942e911a.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_9ee3ae66.gif}} {{FORMULA:Trắc nghiệm B. Giao thoa_html_1d9ec7a6.gif}}"],"a":null},{"id":70,"g":2,"c":23,"t":"vl_b","q":"Hệ thống khe Young được đặt trong không khí, {{FORMULA:Trắc nghiệm B. Giao thoa_html_aed646af.gif}} là khoảng cách giữa hai khe, D là khoảng cách từ mặt phẳng khe đến màn, {{FORMULA:Trắc nghiệm B. Giao thoa_html_64c01d3e.gif}} là bước sóng ánh sáng đơn sắc, k là số nguyên.Vị trí các vân sáng được tính theo công thức:","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_601496b9.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_1cf58589.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_abaebd66.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_50a82566.gif}}"],"a":null},{"id":71,"g":2,"c":24,"t":"vl_b","q":"Hệ thống khe Young được đặt trong không khí, {{FORMULA:Trắc nghiệm B. Giao thoa_html_fb3151b2.gif}} là khoảng cách giữa hai khe, D là khoảng cách từ mặt phẳng khe đến màn, {{FORMULA:Trắc nghiệm B. Giao thoa_html_1d7d8e01.gif}} là bước sóng ánh sáng đơn sắc, k là số nguyên.Vị trí các vân tối được tính theo công thức:","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_8241cbad.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_d41ff980.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_f801c3b2.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_b9cd639e.gif}}"],"a":null},{"id":72,"g":2,"c":25,"t":"vl_b","q":"Câu nào phát biểu ĐÚNG ?","o":["Khi ánh sáng phản xạ trên môi trường kém chiết quang hơn môi trường ánh sáng tới, quang lộ của sóng ánh sáng sẽ dài thêm nửa bước sóng.","Điều kiện cho cực tiểu giao thoa tại điểm M: {{FORMULA:Trắc nghiệm B. Giao thoa_html_994d94ec.gif}}","Khi ánh sáng phản xạ trên môi trường chiết quang hơn môi trường ánh sáng tới, quang lộ của sóng ánh sáng sẽ dài thêm nửa bước sóng.","Điều kiện cho cực đại giao thoa tại điểm M: {{FORMULA:Trắc nghiệm B. Giao thoa_html_55a8ce0b.gif}}"],"a":null},{"id":73,"g":2,"c":26,"t":"vl_b","q":"Câu nào phát biểu ĐÚNG ?","o":["Khoảng vân giao thoa thu hẹp lại (i’ < i)","Khoảng vân giao thoa không thay đổi, chỉ có vị trí vân giao thoa thay đổi.","Khoảng vân giao thoa rộng ra (i’ > i)","Hệ thống vân giao thoa không có gì thay đổi so với trường hợp đặt trong không khí."],"a":null},{"id":74,"g":2,"c":27,"t":"vl_b","q":"i’ là khoảng vân giao thoa khi hệ thống khe Young đặt trong môi trường chiết suất n, i là khoảng vân giao thoa khi hệ thống đặt trong không khí. Công thức nào ĐÚNG ?","o":["i’=i/n","i’=n/i","i’=ni","i’=i"],"a":null},{"id":75,"g":2,"c":28,"t":"vl_b","q":"Trong giao thoa gây bởi nêm không khí, {{FORMULA:Trắc nghiệm B. Giao thoa_html_a68b24df.gif}} là bước sóng ánh sáng đơn sắc trong chân không, d là bề dày lớp không khí tại M, hiệu quang lộ của hai tia phản xạ ở mặt trên và mặt dưới nêm, gặp nhau tại điểm M ở mặt trên của nêm là","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_7e9bf626.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_7a9d1bc4.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_16ed4840.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_9d828b9c.gif}}"],"a":null},{"id":76,"g":2,"c":29,"t":"vl_b","q":"Trong giao thoa gây bởi nêm không khí, {{FORMULA:Trắc nghiệm B. Giao thoa_html_a209dc21.gif}} là bước sóng ánh sáng đơn sắc trong chân không, d là bề dày lớp không khí tại M, k =1,2,3..., các điểm sáng thỏa mãn điều kiện","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_59ccbfd4.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_65e0859d.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_6a7389d6.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_ae46a4c7.gif}}"],"a":null},{"id":77,"g":2,"c":30,"t":"vl_b","q":"Trong giao thoa gây bởi nêm không khí, {{FORMULA:Trắc nghiệm B. Giao thoa_html_31c2019a.gif}} là bước sóng ánh sáng đơn sắc trong chân không, d là bề dày lớp không khí tại M, k = 0,1,2... các điểm tối thỏa mãn điều kiện","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_aedcb40.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_86ff81b.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_bed4f7d3.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_f5c430f7.gif}}"],"a":null},{"id":78,"g":2,"c":31,"t":"vl_b","q":"Câu nào phát biểu ĐÚNG trong giao thoa kế Michelson ?","o":["Nếu gương G 2 dịch chuyển một đoạn bằng hai bước sóng dọc theo phương truyền sóng thì hệ vân giao thoa dịch chuyển một khoảng vân.","Nếu gương G 2 dịch chuyển một đoạn bằng nửa bước sóng dọc theo phương truyền sóng thì hệ vân giao thoa dịch chuyển hai khoảng vân.","Nếu gương G 2 dịch chuyển một đoạn bằng một bước sóng dọc theo phương truyền sóng thì hệ vân giao thoa dịch chuyển một khoảng vân.","Nếu gương G 2 dịch chuyển một đoạn bằng nửa bước sóng dọc theo phương truyền sóng thì hệ vân giao thoa dịch chuyển một khoảng vân."],"a":null},{"id":79,"g":2,"c":32,"t":"vl_b","q":"Trong giao thoa kế Michelson, {{FORMULA:Trắc nghiệm B. Giao thoa_html_c3d02d16.gif}} là bước sóng ánh sáng trong chân không, m là số vân dịch chuyển, công thức tính chiều dài vật cần đo là","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_cdf5bcc1.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_e280fea4.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_69e2aced.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_8627a8da.gif}}"],"a":null},{"id":80,"g":2,"c":33,"t":"vl_b","q":"Trong thí nghiệm Young, khoảng cách giữa hai khe là {{FORMULA:Trắc nghiệm B. Giao thoa_html_a4302730.gif}} = 0,1 mm. Nếu đặt màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 1m thì vân sáng thứ nhất nằm cách vân sáng chính giữa một khoảng bằng 6 mm. Hệ thống được đặt trong không khí. Bước sóng của ánh sáng đơn sắc chiếu tới bằng","o":["0,7μm","0,5 μm","0,6 μm","0,4 μm"],"a":null},{"id":81,"g":2,"c":34,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_24f7c177.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_5611a3e4.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 2m.","o":["0,5mm","10 mm","0,1mm","1mm"],"a":null},{"id":82,"g":2,"c":35,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_5f6c9553.gif}} = 2 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_f563966a.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 1m.","o":["1mm","0,2mm","0,5mm","0,1mm"],"a":null},{"id":83,"g":2,"c":36,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_f9d41626.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_9f0eae70.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 3 m.","o":["5,25mm","7,5mm","3,75mm","4,5mm"],"a":null},{"id":84,"g":2,"c":37,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_447e5db.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_fc230f8d.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 2m. Khoảng cách từ vân sáng thứ nhất đến vân sáng thứ năm là 4,8mm. Hệ thống được đặt trong không khí. Bước sóng của ánh sáng chiếu tới là","o":["0,5μm","0,4μm","0,6μm","0,7μm"],"a":null},{"id":85,"g":2,"c":38,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_7df9dc6.gif}} = 0,5 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_41446bfd.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 1 m. Hệ thống được đặt trong không khí. Tại một điểm M trên màn quan sát cách vân sáng trung tâm một khoảng y= 3,5mm có vân loại gì? bậc mấy?","o":["Vân tối bậc 4","Vân tối bậc 3","Vân sáng bậc 3","Vân sáng bậc 4"],"a":null},{"id":86,"g":2,"c":39,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_95e36647.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_22fdbe67.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 1 m. Hệ thống được đặt trong không khí. Tại một điểm M trên màn quan sát cách vân sáng trung tâm một khoảng y= 2,5mm có vân loại gì? bậc mấy?","o":["Vân tối bậc 5","Vân sáng bậc 5","Vân tối bậc 4","Vân sáng bậc 4"],"a":null},{"id":87,"g":2,"c":40,"t":"vl_b","q":"Trong thí nghiệm giao thoa kế Michelson, khi dịch chuyển gương di động một khoảng 0,03mm, người ta quan sát thấy hệ vân giao thoa dịch chuyển 100 vân. Bước sóng của ánh sáng dùng trong thí nghiệm là:","o":["0.30μm","0,60μm","0,35μm","0,65μm"],"a":null},{"id":88,"g":2,"c":41,"t":"vl_b","q":"Trong thí nghiệm giao thoa kế Michelson, người ta dùng ánh sáng có bước sóng 0,5μm và đếm được 200 vân giao thoa dịch chuyển. Khoảng dịch chuyển của gương di động là:","o":["25μm","100μm","10μm","50μm"],"a":null},{"id":89,"g":2,"c":42,"t":"vl_b","q":"{{FORMULA:Trắc nghiệm B. Giao thoa_html_5e2c8c2f.gif}} là khoảng cách giữa hai khe, D là khoảng cách từ mặt phẳng khe đến màn. Độ dịch chuyển của hệ vân giao thoa khi trước một trong hai khe Young được đặt một bản mỏng, song song trong suốt chiều dày e, chiết suất n:","o":["{{FORMULA:Trắc nghiệm B. Giao thoa_html_9737eed3.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_e41dac2b.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_21a6c9ac.gif}}","{{FORMULA:Trắc nghiệm B. Giao thoa_html_c13cc926.gif}}"],"a":null},{"id":90,"g":2,"c":43,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_fadd3095.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_c14e1720.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 1 m. Nếu đặt hệ thống trong một chất lỏng chiết suất n thì khoảng cách giữa hai vân sáng liên tiếp i’=0,45mm.","o":["1,25","1,5","1,2","1,33"],"a":null},{"id":91,"g":2,"c":44,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_f06f42a.gif}} = 2 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_ad6ea243.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D=3 m. Nếu đặt hệ thống trong một chất lỏng chiết suất n =1,33 thì khoảng vân giao thoa là:","o":["1,13mm","0,998mm","0,564mm","0,75mm"],"a":null},{"id":92,"g":2,"c":45,"t":"vl_b","q":"Khoảng cách giữa hai khe Young là {{FORMULA:Trắc nghiệm B. Giao thoa_html_6cddbbac.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_dffe1fc3.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 1 m. Nếu đặt trước một trong hai khe một bản mỏng song song, trong suốt có bề dày e = 2μm, chiết suất n = 1,5 thì độ dịch chuyển của hệ vân giao thoa trên màn quan sát là:","o":["2,0mm","1,5mm","1,0mm","3,0mm"],"a":null},{"id":93,"g":2,"c":46,"t":"vl_b","q":"Hai khe Young cách nhau một khoảng {{FORMULA:Trắc nghiệm B. Giao thoa_html_bbe8bb9c.gif}} = 2 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_920a4718.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D=1 m. Đặt trước một trong hai khe một bản mỏng song song, trong suốt có chiết suất n = 1,5, nếu hệ vân giao thoa trên màn quan sát dịch một khoảng 2mm, thì bề dày của bản mỏng là:","o":["9μm","8μm","6μm","4,5μm"],"a":null},{"id":94,"g":2,"c":47,"t":"vl_b","q":"Hai khe Young cách nhau một khoảng {{FORMULA:Trắc nghiệm B. Giao thoa_html_91613330.gif}} = 1 mm, được chiếu bằng ánh sáng đơn sắc có bước sóng {{FORMULA:Trắc nghiệm B. Giao thoa_html_43705e34.gif}} . Màn quan sát ở cách mặt phẳng chứa hai khe một đoạn D = 2 m. Đặt trước một trong hai khe một bản mỏng song song, trong suốt có bề dày e = 5μm, hệ vân giao thoa trên màn quan sát dịch một khoảng 6mm.","o":["1,33","1,6","1,5","1,45"],"a":null},{"id":95,"g":2,"c":48,"t":"vl_b","q":"Phát biểu nào sau đây SAI?","o":["Chiết suất của một môi trường trong suốt đối với ánh sáng đỏ lớn hơn chiết suất của môi trường đó đối với ánh sáng tím.","Ánh sáng đơn sắc là ánh sáng không bị tán sắc khi đi qua lăng kính.","Trong cùng một môi trường truyền, vận tốc ánh sáng tím nhỏ hơn vận tốc ánh sáng đỏ.","Trong chân không, các ánh sáng đơn sắc khác nhau truyền đi với cùng vận tốc."],"a":null},{"id":96,"g":3,"c":1,"t":"vl_c","q":"Hiện tượng nhiễu xạ ánh sáng .....","o":["Chứng tỏ ánh sáng có tính chất sóng.","Chứng tỏ ánh sáng là sóng ngang.","Chứng tỏ ánh sáng là một dao động điện từ.","Chứng tỏ ánh sáng là một sóng dọc."],"a":null},{"id":97,"g":3,"c":2,"t":"vl_c","q":"Hiện tượng nhiễu xạ ánh sáng....","o":["Là hiện tượng tia sáng luôn đi theo phương truyền thẳng.","Là hiện tượng khi hai chùm sáng thích hợp gặp nhau thì trong miền gặp nhau của chúng xuất hiện những vùng sáng và tối xen kẽ.","Là hiện tượng gặp nhau của hai hay nhiều sóng ánh sáng kết hợp.","Là hiện tượng tia sáng bị lệch khỏi phương truyền thẳng khi đi gần các chướng ngại vật có kích thước nhỏ."],"a":null},{"id":98,"g":3,"c":3,"t":"vl_c","q":"Nguyên lí Huygens phát biểu rằng:","o":["Cường độ sáng tỉ lệ với bình phương của biên độ sáng.","Ánh sáng truyền tới mọi điểm trong không gian.","Mỗi điểm trong không gian được sóng ánh sáng truyền tới đều trở thành nguồn sáng thứ cấp phát ánh sáng về phía trước.","Quang lộ giữa hai mặt trực giao thì bằng nhau."],"a":null},{"id":99,"g":3,"c":4,"t":"vl_c","q":"Trong hiện tượng nhiễu xạ của một sóng cầu trên một lỗ tròn nhỏ, thì tâm của hình nhiễu xạ là sáng nhất khi","o":["Số đới cầu Fresnel dựng được trên lỗ tròn đó là một.","Số đới cầu Fresnel dựng được trên lỗ tròn đó là chẵn.","Số đới cầu Fresnel dựng được trên lỗ tròn đó là lẻ.","Số đới cầu Fresnel dựng được trên lỗ tròn đó là hai."],"a":null},{"id":100,"g":3,"c":5,"t":"vl_c","q":"Trong hiện tượng nhiễu xạ của một sóng cầu trên một lỗ tròn nhỏ, thì tâm của hình nhiễu xạ là tối nhất khi","o":["Số đới cầu Fresnel dựng được trên lỗ tròn đó là một.","Số đới cầu Fresnel dựng được trên lỗ tròn đó là lẻ.","Số đới cầu Fresnel dựng được trên lỗ tròn đó là hai.","Số đới cầu Fresnel dựng được trên lỗ tròn đó là chẵn."],"a":null},{"id":101,"g":3,"c":6,"t":"vl_c","q":"Câu nào phát biểu SAI ?","o":["Dựa vào phương pháp đới cầu Fresnel người ta có thể khảo sát (định lượng) được hiện tượng nhiễu xạ của sóng phẳng qua khe hẹp.","Dựa vào nguyên lí Huygens người ta có thể giải thích định tính được hiện tượng nhiễu xạ ánh sáng.","Dựa vào phương pháp đới cầu Fresnel người ta có thể khảo sát (định lượng) được hiện tượng nhiễu xạ của sóng cầu qua lỗ tròn.","Dựa vào nguyên lí Huygens người ta có thể khảo sát (định lượng) được hiện tượng nhiễu xạ của sóng cầu qua lỗ tròn."],"a":null},{"id":102,"g":3,"c":7,"t":"vl_c","q":"Hãy chỉ ra câu nào phát biểu SAI ?","o":["Trong hiện tượng nhiễu xạ của một sóng cầu trên một lỗ tròn nhỏ, công thức {{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_2538bf79.gif}} sẽ có dấu + nếu n là chẵn và dấu - nếu n là lẻ.","Trong hiện tượng nhiễu xạ của một sóng cầu trên một lỗ tròn nhỏ, công thức {{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_df50363b.gif}} sẽ có dấu + nếu n là lẻ và dấu - nếu n là chẵn.","Theo phương pháp đới cầu Fresnel, biên độ sáng tổng hợp A tại điểm M bằng {{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_74db6165.gif}}","Theo phương pháp đới cầu Fresnel, khoảng cách của hai đới cầu kế tiếp tới điểm M khác nhau λ/2."],"a":null},{"id":103,"g":3,"c":8,"t":"vl_c","q":"Trong những điều khẳng định sau, hãy chỉ ra điều khẳng định SAI!","o":["Trong hiện tượng nhiễu xạ của một sóng cầu trên một lỗ tròn nhỏ, khi số đới cầu Fresnel dựng được trên lỗ tròn đó là lẻ thì tâm của hình nhiễu xạ là sáng.","Trong hiện tượng nhiễu xạ của một sóng cầu qua một đĩa tròn nhỏ, khi số đới cầu Fresnel dựng được trên đĩa tròn đó là lẻ thì tâm của hình nhiễu xạ là sáng, còn khi số đới cầu Fresnel dựng được trên đĩa tròn đó là chẵn thì tâm của hình nhiễu xạ là tối.","Trong hiện tượng nhiễu xạ của một sóng cầu qua một đĩa tròn nhỏ (che rất ít đới cầu Fresnel), thì tâm của hình nhiễu xạ bao giờ cũng sáng, không phụ thuộc vào số đới cầu dựng được trên đĩa tròn ấy là chẵn hay lẻ.","Trong hiện tượng nhiễu xạ của một sóng cầu trên một lỗ tròn nhỏ, khi số đới cầu Fresnel dựng được trên lỗ tròn đó là chẵn thì tâm của hình nhiễu xạ là tối."],"a":null},{"id":104,"g":3,"c":9,"t":"vl_c","q":"Trong hiện tượng nhiễu xạ của sóng phẳng đơn sắc bước sóng λ qua một khe hẹp bề rộng b, k = ± 1, ± 2...., điều kiện cực tiểu nhiễu xạ là","o":["sin φ=(2k+1)λ/b","sin φ=kb/λ","sin φ=kλ/b","sin φ=(2k+1)λ/2b"],"a":null},{"id":105,"g":3,"c":10,"t":"vl_c","q":"Trong hiện tượng nhiễu xạ của sóng phẳng đơn sắc bước sóng λ qua một khe hẹp bề rộng b, k = ± 1, ± 2...., điều kiện cực đại nhiễu xạ là","o":["sin φ=kλ/b","sin φ=kb/λ","sin φ=(2k+1)λ/b","sin φ=(2k+1)λ/2b"],"a":null},{"id":106,"g":3,"c":11,"t":"vl_c","q":"R là bán kính mặt cầu S bao quanh nguồn sáng, λ là bước sóng của ánh sáng đơn sắc, b là khoảng cách từ điểm quan sát tới mặt cầu S, k=1,2,3... Công thức tính bán kính đới cầu Fresnel thứ k là","o":["{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_f78f2f99.gif}}","{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_de274a95.gif}}","{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_b0ccc86a.gif}}","{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_4c00c49d.gif}}"],"a":null},{"id":107,"g":3,"c":12,"t":"vl_c","q":"λ là bước sóng của ánh sáng đơn sắc, b là khoảng cách từ điểm quan sát tới lỗ tròn. Khi chiếu ánh sáng đơn sắc song song tới một lỗ tròn nhỏ thì công thức tính bán kính đới cầu Fresnel thứ k là","o":["{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_d301ae5.gif}}","{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_7978c96f.gif}}","{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_7d3b6e2d.gif}}","{{FORMULA:Trắc nghiệm C. Nhiễu xạ_html_2575132e.gif}}"],"a":null},{"id":108,"g":3,"c":13,"t":"vl_c","q":"Một nguồn sáng điểm chiếu ánh sáng đơn sắc bước sóng λ = 0,4μm vào một lỗ tròn có bán kính r = 0,4mm. Khoảng cách từ nguồn sáng đến lỗ tròn R=1m. Để tâm nhiễu xạ là tối nhất thì khoảng cách từ lỗ tròn đến màn quan sát bằng","o":["0,25m","0,2 m","Một giá trị khác","0,1 m"],"a":null},{"id":109,"g":3,"c":14,"t":"vl_c","q":"Một nguồn sáng điểm chiếu ánh sáng đơn sắc bước sóng λ = 0,5μm vào một lỗ tròn có bán kính r = 0,5mm. Khoảng cách từ nguồn sáng đến lỗ tròn R=1m. Để tâm nhiễu xạ là sáng nhất thì khoảng cách từ lỗ tròn đến màn quan sát bằng","o":["2m","1/3 m","1m","Một giá trị khác"],"a":null},{"id":110,"g":3,"c":15,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song (R = ∞), bước sóng λ = 0,5μm tới thẳng góc với một lỗ tròn có bán kính 1mm. Sau lỗ tròn có đặt một màn quan sát. Để tâm của hình nhiễu xạ là sáng nhất thì khoảng cách từ lỗ tròn tới màn quan sát bằng","o":["5,0 m","4,0 m","2,0 m","Một giá trị khác"],"a":null},{"id":111,"g":3,"c":16,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song (R = ∞), bước sóng λ = 0,4μm tới thẳng góc với một lỗ tròn có bán kính 1mm. Sau lỗ tròn có đặt một màn quan sát. Để tâm của hình nhiễu xạ là tối nhất thì khoảng cách từ lỗ tròn tới màn quan sát bằng","o":["1,25 m","4,0 m","5,0 m","Một giá trị khác"],"a":null},{"id":112,"g":3,"c":17,"t":"vl_c","q":"Chiếu ánh sáng đơn sắc bước sóng λ = 0,4μm tới một lỗ tròn có bán kính chưa biết. Nguồn sáng điểm đặt cách lỗ tròn 2m, sau lỗ tròn 2m đặt màn quan sát. Để tâm của hình nhiễu xạ là tối nhất thì bán kính của lỗ tròn phải bằng","o":["2mm","0,5mm","1mm","Một giá trị khác"],"a":null},{"id":113,"g":3,"c":18,"t":"vl_c","q":"Chiếu ánh sáng đơn sắc bước sóng λ = 0,64μm tới một lỗ tròn có bán kính chưa biết. Nguồn sáng điểm đặt cách lỗ tròn 2m, sau lỗ tròn 2m đặt màn quan sát. Để tâm của hình nhiễu xạ là sáng nhất thì bán kính của lỗ tròn phải bằng","o":["0,8mm","Một giá trị khác","0,5mm","1,2mm"],"a":null},{"id":114,"g":3,"c":19,"t":"vl_c","q":"Một nguồn sáng điểm đơn sắc bước sóng λ = 0,4μm được đặt cách màn ảnh một khoảng 2m. Chính giữa nguồn sáng và màn ảnh đặt một lỗ tròn đường kính 0,2cm. Số đới cầu Fresnel mà lỗ tròn chứa được là","o":["3 đới","5 đới","4 đới","2 đới"],"a":null},{"id":115,"g":3,"c":20,"t":"vl_c","q":"Một nguồn sáng điểm đơn sắc bước sóng λ = 0,5μm được đặt cách màn ảnh một khoảng 2m. Chính giữa nguồn sáng và màn ảnh đặt một lỗ tròn đường kính 0,2cm. Hỏi tâm của hình nhiễu xạ sẽ như thế nào ?","o":["Tối nhất","Sáng","Tối","Sáng nhất"],"a":null},{"id":116,"g":3,"c":21,"t":"vl_c","q":"Chiếu ánh sáng đơn sắc bước sóng λ = 0,5μm tới một lỗ tròn có bán kính 1mm. Nguồn sáng điểm đặt cách lỗ tròn 1m. Để lỗ tròn chứa bốn đới Fresnel thì khoảng cách từ lỗ tròn đến màn quan sát bằng","o":["1m","3m","2m","Một giá trị khác"],"a":null},{"id":117,"g":3,"c":22,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song bước sóng λ tới vuông góc với mặt phẳng của một khe hẹp chữ nhật bề rộng b. Cho biết b = 3,5λ . Số cực tiểu nhiễu xạ quan sát được là","o":["7","6","3","4"],"a":null},{"id":118,"g":3,"c":23,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song bước sóng λ=0,5μm tới vuông góc với mặt phẳng của một khe hẹp chữ nhật bề rộng b=2,2μm. Số cực tiểu nhiễu xạ quan sát được là","o":["8","4","2","6"],"a":null},{"id":119,"g":3,"c":24,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song vuông góc với một khe hẹp. Bước sóng ánh sáng bằng 1/6 bề rộng của khe hẹp. Cực tiểu nhiễu xạ thứ hai được quan sát dưới góc lệch bằng","o":["600","300","Một giá trị khác","450"],"a":null},{"id":120,"g":3,"c":25,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song bước sóng λ=0,5μm tới vuông góc với mặt phẳng của một khe hẹp chữ nhật bề rộng b=0,1mm. Ngay phía sau khe có đặt một thấu kính hội tụ L. Bề rộng của vân cực đại giữa trên màn quan sát đặt tại mặt phẳng tiêu của thấu kính và cách thấu kính một khoảng D = 1m là","o":["10 mm","Một giá trị khác","12mm","15mm"],"a":null},{"id":121,"g":3,"c":26,"t":"vl_c","q":"Chiếu một chùm tia sáng đơn sắc song song bước sóng λ=0,6μm tới vuông góc với mặt phẳng của một khe hẹp chữ nhật bề rộng b=0,1mm. Ngay phía sau khe có đặt một thấu kính hội tụ L. Bề rộng của vân cực đại giữa trên màn quan sát đặt tại mặt phẳng tiêu của thấu kính bằng 1,2 cm.","o":["1,0 m","1,2 m","Một giá trị khác","1,5 m"],"a":null},{"id":122,"g":4,"c":1,"t":"vl_d","q":"Ánh sáng tự nhiên có ...","o":["Vectơ cường độ từ trường H dao động đều đặn theo mọi phương vuông góc với tia sáng.","Vectơ cường độ điện trường E chỉ dao động theo một phương xác định, vuông góc với tia sáng.","Vectơ cường độ điện trường E dao động đều đặn theo mọi phương vuông góc với tia sáng.","Vectơ cường độ từ trường H chỉ dao động theo một phương xác định, vuông góc với tia sáng."],"a":null},{"id":123,"g":4,"c":2,"t":"vl_d","q":"Ánh sáng phân cực toàn phần có ...","o":["Vectơ cường độ từ trường H dao động đều đặn theo mọi phương vuông góc với tia sáng.","Vectơ cường độ điện trường E chỉ dao động theo một phương xác định, vuông góc với tia sáng.","Vectơ cường độ từ trường H chỉ dao động theo một phương xác định, vuông góc với tia sáng.","Vectơ cường độ điện trường E dao động đều đặn theo mọi phương vuông góc với tia sáng."],"a":null},{"id":124,"g":4,"c":3,"t":"vl_d","q":"Câu nào phát biểu ĐÚNG ?","o":["Hiện tượng nhiễu xạ ánh sáng thể hiện ánh sáng là sóng dọc","Hiện tượng nhiễu xạ ánh sáng thể hiện ánh sáng là sóng ngang","Hiện tượng phân cực ánh sáng thể hiện ánh sáng là sóng dọc","Hiện tượng phân cực ánh sáng thể hiện ánh sáng là sóng ngang"],"a":null},{"id":125,"g":4,"c":4,"t":"vl_d","q":"Khi cho ánh sáng tự nhiên truyền tới mặt phân cách giữa hai môi trường có chiết suất n 1 và n 2 dưới góc tới khác 0 thì","o":["Tia phản xạ là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_ba592298.gif}} có biên độ dao động mạnh nhất theo phương vuông góc với mặt phẳng tới.","Tia phản xạ là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_54b251a7.gif}} nằm trong mặt phẳng tới.","Tia phản xạ là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_8fd38e28.gif}} có biên độ dao động mạnh nhất theo phương nằm trong mặt phẳng tới.","Tia phản xạ là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_4b15bff6.gif}} vuông góc với mặt phẳng tới."],"a":null},{"id":126,"g":4,"c":5,"t":"vl_d","q":"Khi cho ánh sáng tự nhiên truyền tới mặt phân cách giữa hai môi trường có chiết suất n 1 và n 2 dưới góc tới khác 0 thì","o":["Tia khúc xạ là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_7984a56e.gif}} có biên độ dao động mạnh nhất theo phương nằm trong mặt phẳng tới.","Tia khúc xạ là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_95f45a03.gif}} có biên độ dao động mạnh nhất theo phương vuông góc với mặt phẳng tới.","Tia khúc xạ là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_a474f4ac.gif}} nằm trong mặt phẳng tới.","Tia khúc xạ là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_364be6dc.gif}} vuông góc với mặt phẳng tới."],"a":null},{"id":127,"g":4,"c":6,"t":"vl_d","q":"Khi cho ánh sáng tự nhiên truyền tới mặt phân cách giữa hai môi trường có chiết suất n 1 và n 2 dưới góc tới bằng góc tới Brewster thì","o":["Tia phản xạ là ánh sáng phân cực một phần, độ phân cực là cực đại.","Tia khúc xạ là ánh sáng phân cực toàn phần.","Tia khúc xạ là ánh ánh phân cực một phần, độ phân cực là cực tiểu.","Tia phản xạ là ánh sáng phân cực toàn phần."],"a":null},{"id":128,"g":4,"c":7,"t":"vl_d","q":"Câu nào phát biểu ĐÚNG ?","o":["Trong tinh thể lưỡng chiết, tia thường là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_52b830d3.gif}} có biên độ dao động mạnh nhất theo phương nằm trong mặt phẳng chính của nó.","Trong tinh thể lưỡng chiết, tia thường là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_7f344a1e.gif}} có biên độ dao động mạnh nhất theo phương vuông góc với mặt phẳng chính của nó.","Trong tinh thể lưỡng chiết, tia thường là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_6351da8a.gif}} nằm trong mặt phẳng chính của nó.","Trong tinh thể lưỡng chiết, tia thường là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_c7c4c2cf.gif}} vuông góc với mặt phẳng chính của nó."],"a":null},{"id":129,"g":4,"c":8,"t":"vl_d","q":"Câu nào phát biểu ĐÚNG ?","o":["Trong tinh thể lưỡng chiết, tia bất thường là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_b18fb5f.gif}} vuông góc với mặt phẳng chính của nó.","Trong tinh thể lưỡng chiết, tia bất thường là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_c7d66cf5.gif}} có biên độ dao động mạnh nhất theo phương vuông góc với mặt phẳng chính của nó.","Trong tinh thể lưỡng chiết, tia bất thường là ánh sáng phân cực một phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_a01a6fc4.gif}} có biên độ dao động mạnh nhất theo phương nằm trong mặt phẳng chính của nó.","Trong tinh thể lưỡng chiết, tia bất thường là ánh sáng phân cực toàn phần, vectơ sáng {{FORMULA:Trắc nghiệm D. Phân cực_html_456aade4.gif}} nằm trong mặt phẳng chính của nó."],"a":null},{"id":130,"g":4,"c":9,"t":"vl_d","q":"Hiện tượng phân cực ánh sáng chứng tỏ ...","o":["Ánh sáng là sóng ngang.","Ánh sáng có tính chất gián đoạn","Ánh sáng là sóng dọc","Ánh sáng là một dao động điện từ"],"a":null},{"id":131,"g":4,"c":10,"t":"vl_d","q":"Góc tới Brewster là","o":["{{FORMULA:Trắc nghiệm D. Phân cực_html_a0995291.gif}}","{{FORMULA:Trắc nghiệm D. Phân cực_html_3420872e.gif}}","{{FORMULA:Trắc nghiệm D. Phân cực_html_21b18b62.gif}}","{{FORMULA:Trắc nghiệm D. Phân cực_html_7d5ef77d.gif}}"],"a":null},{"id":132,"g":4,"c":11,"t":"vl_d","q":"Bản phần tư bước sóng là bản tinh thể có độ dày d sao cho hiệu quang lộ của hai tia thường và tia bất thường bằng","o":["ΔL=(2k+1)λ/2","ΔL=(2k+1)λ/4","ΔL=kλ","ΔL=2kλ"],"a":null},{"id":133,"g":4,"c":12,"t":"vl_d","q":"Bản nửa bước sóng là bản tinh thể có độ dày d sao cho hiệu quang lộ của hai tia thường và tia bất thường bằng","o":["ΔL=kλ","ΔL=(2k+1)λ/4","ΔL=(2k+1)λ/2","ΔL=2kλ"],"a":null},{"id":134,"g":4,"c":13,"t":"vl_d","q":"Bản một bước sóng là bản tinh thể có độ dày d sao cho hiệu quang lộ của hai tia thường và tia bất thường bằng","o":["ΔL=(2k+1)λ/2","ΔL=(2k+1)λ/3","ΔL=(2k+1)λ/4","ΔL=kλ"],"a":null},{"id":135,"g":4,"c":14,"t":"vl_d","q":"Bản phần tư bước sóng là bản tinh thể có độ dày d sao cho hiệu pha của hai tia thường và tia bất thường bằng","o":["Δφ=2kπ","Δφ=(2k+1)π","Δφ=(2k+1)π/2","Δφ=(2k+1)π/4"],"a":null},{"id":136,"g":4,"c":15,"t":"vl_d","q":"Bản nửa bước sóng là bản tinh thể có độ dày d sao cho hiệu pha của hai tia thường và tia bất thường bằng","o":["Δφ=(2k+1)π/4","Δφ=2kπ","Δφ=(2k+1)π/2","Δφ=(2k+1)π"],"a":null},{"id":137,"g":4,"c":16,"t":"vl_d","q":"Bản một bước sóng là bản tinh thể có độ dày d sao cho hiệu pha của hai tia thường và tia bất thường bằng","o":["Δφ=2kπ","Δφ=(2k+1)π/4","Δφ=(2k+1)π","Δφ=(2k+1)π/2"],"a":null},{"id":138,"g":4,"c":17,"t":"vl_d","q":"Ánh sáng phân cực thẳng đã bị biến đổi thành ánh sáng phân cực elip dạng chính tắc khi đi qua","o":["Bản phần ba bước sóng","Bản nửa bước sóng","Bản một bước sóng","Bản phần tư bước sóng"],"a":null},{"id":139,"g":4,"c":18,"t":"vl_d","q":"Ánh sáng phân cực thẳng vẫn là ánh sáng phân cực thẳng, nhưng phương dao động đã quay đi một góc 2α so với trước khi đi vào bản, khi đi qua","o":["Bản nửa bước sóng","Bản một bước sóng","Bản phần tư bước sóng","Bản phần ba bước sóng"],"a":null},{"id":140,"g":4,"c":19,"t":"vl_d","q":"Ánh sáng phân cực thẳng giữ nguyên không đổi khi đi qua","o":["Bản phần ba bước sóng","Bản phần tư bước sóng","Bản một bước sóng","Bản nửa bước sóng"],"a":null},{"id":141,"g":4,"c":20,"t":"vl_d","q":"Câu nào phát biểu SAI ?","o":["Mặt phẳng chứa tia sáng và vuông góc với phương dao động của vectơ cường độ điện trường là mặt phẳng phân cực.","Ánh sáng phân cực một phần là ánh sáng có vectơ cường độ điện trường dao động theo mọi phương vuông góc với tia sáng nhưng có phương dao động mạnh, có phương dao động yếu.","Mặt phẳng chứa tia sáng và phương dao động của vectơ cường độ điện trường là mặt phẳng dao động.","Theo định luật Malus I 2 = I 1 cos α. Trong đó α là góc giữa hai quang trục của hai tinh thể tuamalin T 1 và T 2 , I 1 và I 2 lần lượt là cường độ sáng sau T 1 và T 2 ."],"a":null},{"id":142,"g":4,"c":21,"t":"vl_d","q":"Câu nào phát biểu SAI ?","o":["Trong tinh thể lưỡng chiết, chiết suất của tinh thể đối với tia thường phụ thuộc vào phương truyền.","Trong tinh thể lưỡng chiết, vận tốc của tia thường không phụ thuộc vào phương truyền.","Trong tinh thể lưỡng chiết, mặt phẳng chính của tia thường là mặt phẳng chứa quang trục và tia thường.","Trong tinh thể lưỡng chiết, tia thường phân cực toàn phần."],"a":null},{"id":143,"g":4,"c":22,"t":"vl_d","q":"Câu nào phát biểu SAI ?","o":["Trong tinh thể lưỡng chiết, chiết suất của tinh thể đối với tia bất thường phụ thuộc vào phương truyền.","Trong tinh thể lưỡng chiết, vận tốc của tia bất thường không phụ thuộc vào phương truyền.","Trong tinh thể lưỡng chiết, tia bất thường phân cực toàn phần.","Trong tinh thể lưỡng chiết, mặt phẳng chính của tia bất thường là mặt phẳng chứa quang trục và tia bất thường."],"a":null},{"id":144,"g":4,"c":23,"t":"vl_d","q":"Chiết suất của nước hồ n = 1,33. Để những tia sáng phản chiếu trên mặt hồ bị phân cực toàn phần thì tia sáng mặt trời phải có góc tới bằng","o":["36,55o","53,06o","Một giá trị khác","50,9 o"],"a":null},{"id":145,"g":4,"c":24,"t":"vl_d","q":"Khi truyền ánh sáng từ không khí đến bản thủy tinh có chiết suất n = 1,57, góc tới Brewster là","o":["49,40 o","Một giá trị khác","32,50 o","57,50 o"],"a":null},{"id":146,"g":4,"c":25,"t":"vl_d","q":"Khi truyền ánh sáng từ nước chiết suất 1,33 đến bản thủy tinh có chiết suất n = 1,57, góc tới Brewster là","o":["49,73 o","57,50 o","Một giá trị khác","32,50 o"],"a":null},{"id":147,"g":4,"c":26,"t":"vl_d","q":"Chiếu một chùm ánh sáng tự nhiên lên mặt một bản thủy tinh chiết suất 1,5 nhúng trong một chất lỏng. Tia phản xạ trên mặt bản thủy tinh bị phân cực toàn phần khi tia đó hợp với tia tới một góc φ = 970 . Chiết suất của chất lỏng là","o":["1,33","1,52","1,67","1,45"],"a":null},{"id":148,"g":4,"c":27,"t":"vl_d","q":"Khi ánh sáng truyền từ một chất có chiết suất n ra ngoài không khí thì xảy ra hiện tượng phản xạ toàn phần ứng với góc giới hạn i gh =420 . Nếu môi trường chứa tia tới là không khí thì góc tới Brewster của chất này là:","o":["Một giá trị khác","50,20 o","35,17o","54,73o"],"a":null},{"id":149,"g":4,"c":28,"t":"vl_d","q":"Ánh sáng phản xạ trên một mặt thủy tinh đặt trong không khí sẽ bị phân cực toàn phần khi góc khúc xạ r = 300 . Chiết suất của bản thủy tinh là","o":["1,42","1,73","1,67","1,5"],"a":null},{"id":150,"g":5,"c":1,"t":"vl_e","q":"Theo quan điểm của cơ học tương đối tính, câu nào sau đây phát biểu SAI?","o":["Không gian là tương đối, phụ thuộc hệ qui chiếu quán tính.","Thời gian là tương đối, phụ thuộc hệ qui chiếu quán tính.","Khối lượng của vật chuyển động với vận tốc lớn cỡ vận tốc ánh sáng phụ thuộc vào chuyển động.","Vận tốc ánh sáng trong chân không phụ thuộc hệ qui chiếu quán tính."],"a":null},{"id":151,"g":5,"c":2,"t":"vl_e","q":"Theo quan điểm của cơ học tương đối tính, câu nào sau đây phát biểu SAI?","o":["Khi vật chuyển động với vận tốc lớn chiều dài của nó bị co ngắn theo phương chuyển động.","Khái niệm đồng thời phụ thuộc hệ qui chiếu quán tính.","Quan hệ nhân quả phụ thuộc hệ qui chiếu quán tính.","Khoảng thời gian có tính tương đối, nó phụ thuộc vào chuyển động."],"a":null},{"id":152,"g":5,"c":3,"t":"vl_e","q":"Câu nào phát biểu ĐÚNG ?","o":["Khi vật chuyển động với vận tốc lớn, chiều dài của nó bị dài ra theo phương vuông góc với phương chuyển động.","Khi vật chuyển động với vận tốc lớn, chiều dài của nó bị dài ra theo phương chuyển động.","Khi vật chuyển động với vận tốc lớn, chiều dài của nó bị co ngắn theo phương vuông góc với phương chuyển động.","Khi vật chuyển động với vận tốc lớn, chiều dài của nó bị co ngắn theo phương chuyển động."],"a":null},{"id":153,"g":5,"c":4,"t":"vl_e","q":"Theo quan điểm của cơ học tương đối, câu nào phát biểu ĐÚNG ?","o":["Khoảng thời gian {{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_56c74e82.gif}} của một quá trình trong hệ K’ chuyển động bao giờ cũng nhỏ hơn khoảng thời gian Δt của quá trình đó xảy ra trong hệ K đứng yên.","Khoảng thời gian xảy ra một quá trình không phụ thuộc chuyển động.","Khoảng thời gian {{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_7d2f838e.gif}} của một quá trình trong hệ K’ chuyển động bao giờ cũng lớn hơn khoảng thời gian Δt của quá trình đó xảy ra trong hệ K đứng yên.","Khoảng thời gian xảy ra một quá trình không phụ thuộc hệ qui chiếu."],"a":null},{"id":154,"g":5,"c":5,"t":"vl_e","q":"Hệ thức Einstein có dạng","o":["E = mc","E = mv","E = mv 2","E = mc 2"],"a":null},{"id":155,"g":5,"c":6,"t":"vl_e","q":"Công thức nào ĐÚNG ?","o":["{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_2123f43a.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_88d5598c.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_b1f9ecc7.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_5a4d115f.gif}}"],"a":null},{"id":156,"g":5,"c":7,"t":"vl_e","q":"Công thức tính động năng của hạt theo cơ học tương đối tính có dạng:","o":["{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_a70299a3.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_96981d78.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_1065b532.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_fba2dea2.gif}}"],"a":null},{"id":157,"g":5,"c":8,"t":"vl_e","q":"Công thức tính động lượng của hạt theo cơ học tương đối tính có dạng:","o":["{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_51729815.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_89016296.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_ce78ee59.gif}}","{{FORMULA:Trắc nghiệm E. Thuyết tương đối_html_16e6dc9f.gif}}"],"a":null},{"id":158,"g":5,"c":9,"t":"vl_e","q":"Vật chuyển động phải có vận tốc bao nhiêu để kích thước của nó theo phương chuyển động trong hệ qui chiếu gắn với trái đất giảm đi 2,5 lần? (cho c=3.108 m/s)","o":["2,985.108 m/s","2,75.108 m/s","Một giá trị khác","2,59.108 m/s"],"a":null},{"id":159,"g":5,"c":10,"t":"vl_e","q":"Khối lượng của vi hạt chuyển động bằng hai lần khối lượng nghỉ của nó. Cho c=3.108 m/s. Vận tốc chuyển động của vi hạt là","o":["3,2.108 m/s","2,985.108 m/s","2,6.108 m/s","2,75.108 m/s"],"a":null},{"id":160,"g":5,"c":11,"t":"vl_e","q":"Khối lượng của vật tăng lên bao nhiêu lần nếu vận tốc của nó tăng từ 0 đến 0,8 lần vận tốc của ánh sáng ?","o":["1,5 lần","1,67 lần","2,3 lần","1,2 lần"],"a":null},{"id":161,"g":5,"c":12,"t":"vl_e","q":"m oe = 9,1.10 -31 kg, c=3.108 m/s. Động lượng của electron chuyển động với vận tốc v = 0,8c là","o":["2,64.10 -22 kgm/s","1,44.10 -22 kgm/s","3,64.10 -22 kgm/s","3,44.10 -22 kgm/s"],"a":null},{"id":162,"g":6,"c":1,"t":"vl_f","q":"Bức xạ nhiệt là hiện tượng ...","o":["Dao động điện từ phát ra từ những vật bị kích thích bởi tác dụng nhiệt.","Nhiệt phát ra từ những vật bị kích thích.","Sóng điện từ phát ra từ những mạch dao động điện từ.","Sóng điện từ phát ra từ những vật bị kích thích bởi tác dụng nhiệt."],"a":null},{"id":163,"g":6,"c":2,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Khi vật phát ra bức xạ, năng lượng của nó giảm, nhiệt độ của nó giảm.","Khi vật phát ra bức xạ, năng lượng của nó tăng, nhiệt độ của nó giảm.","Khi vật phát ra bức xạ, năng lượng của nó giảm, nhiệt độ của nó không đổi.","Khi vật hấp thụ bức xạ, năng lượng của nó giảm, nhiệt độ của nó giảm."],"a":null},{"id":164,"g":6,"c":3,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Hệ số phát xạ đơn sắc phụ thuộc vào bản chất, nhiệt độ của vật và bước sóng đơn sắc do vật đó phát ra.","Hệ số phát xạ đơn sắc phụ thuộc vào bản chất và nhiệt độ của vật mà không phụ thuộc vào bước sóng đơn sắc do vật đó phát ra.","Hệ số phát xạ đơn sắc không phụ thuộc vào bản chất của vật mà chỉ phụ thuộc vào nhiệt độ của vật và bước sóng đơn sắc do nó phát ra.","Hệ số phát xạ đơn sắc phụ thuộc vào bản chất của vật và bước sóng đơn sắc do vật đó phát ra mà không phụ thuộc vào nhiệt độ của vật."],"a":null},{"id":165,"g":6,"c":4,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Phân tử và nguyên tử của các chất hấp thụ năng lượng của bức xạ điện từ gián đoạn, còn bức xạ năng lượng liên tục.","Phân tử và nguyên tử của các chất hấp thụ và bức xạ năng lượng của bức xạ điện từ một cách liên tục.","Phân tử và nguyên tử của các chất bức xạ năng lượng của bức xạ điện từ gián đoạn và hấp thụ năng lượng liên tục.","Phân tử và nguyên tử của các chất hấp thụ và bức xạ năng lượng của bức xạ điện từ một cách gián đoạn."],"a":null},{"id":166,"g":6,"c":5,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Biểu thức hàm phổ biến của Rayleigh-Jeans cho hệ số phát xạ đơn sắc của vật đen tuyệt đối thu được dựa trên quan điểm lượng tử về năng lượng của Planck.","Từ biểu thức hàm phổ biến của Rayleigh-Jeans có thể tìm được năng lượng phát xạ toàn phần của vật đen tuyệt đối có giá trị xác định.","Biểu thức hàm phổ biến của Rayleigh-Jeans xuất phát từ quan niệm cổ điển coi năng lượng được hấp thụ và bức xạ liên tục.","Biểu thức hàm phổ biến của Rayleigh-Jeans mâu thuẫn với thực nghiệm ở vùng bước sóng dài."],"a":null},{"id":167,"g":6,"c":6,"t":"vl_f","q":"Vật đen tuyệt đối là vật","o":["Chỉ hấp thụ mà không phát xạ","Có hệ số hấp thụ đơn sắc bằng 1 với mọi tần số và nhiệt độ.","Chỉ phát xạ mà không hấp thụ","Luôn luôn có màu đen"],"a":null},{"id":168,"g":6,"c":7,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Vật nào phát xạ thì không hấp thụ và ngược lại.","Vật nào phát xạ mạnh thì cũng phải hấp thụ bức xạ mạnh","Cả hai vật đều không phát xạ và không hấp thụ nhiệt.","Vật nào phát xạ mạnh thì sẽ hấp thụ bức xạ yếu."],"a":null},{"id":169,"g":6,"c":8,"t":"vl_f","q":"Câu nào phát biểu SAI ?","o":["Từ công thức Planck có thể tìm lại được định luật Stephan - Boltzmann.","Công thức Planck về hệ số phát xạ đơn sắc của vật đen tuyệt đối phù hợp với kết quả thực nghiệm ở mọi vùng nhiệt độ và mọi vùng tần số khác nhau.","Thuyết lượng tử của Planck không phù hợp với thực nghiệm về sự phát xạ của vật đen tuyệt đối","Thuyết lượng tử năng lượng của Planck xuất phát từ quan niệm coi năng lượng do vật hấp thụ và bức xạ là gián đoạn."],"a":null},{"id":170,"g":6,"c":9,"t":"vl_f","q":"Theo quan điểm thuyết phôtôn của Einstein, câu nào phát biểu SAI ?","o":["Các phôtôn chuyển động trong tất cả các môi trường, kể cả trong chân không, đều với vận tốc bằng c=3.108 m/s","Khi một vật phát xạ hay hấp thụ bức xạ điện từ có nghĩa là vật đó phát xạ hay hấp thụ các phôtôn.","Các phôtôn chuyển động với vận tốc khác nhau trong các môi trường và có giá trị lớn nhất trong chân không c=3.108 m/s","Ánh sáng có cấu tạo gián đoạn, gồm các hạt rất nhỏ gọi là phôtôn."],"a":null},{"id":171,"g":6,"c":10,"t":"vl_f","q":"Hiện tượng khi chiếu một chùm ánh sáng thích hợp vào bề mặt một tấm kim loại, ánh sáng làm cho các ... ở mặt kim loại bị bật ra gọi là hiện tượng quang điện.","o":["electrôn","phôtôn","prôtôn","nơtrôn"],"a":null},{"id":172,"g":6,"c":11,"t":"vl_f","q":"Trong hiện tượng quang điện các hạt bắn ra từ bề mặt kim loại được gọi là ...","o":["Tia X","Các hạt bức xạ","Các quang electrôn","Lượng tử ánh sáng"],"a":null},{"id":173,"g":6,"c":12,"t":"vl_f","q":"Giới hạn quang điện của mỗi kim loại là ...","o":["Bước sóng của ánh sáng kích thích.","Bước sóng giới hạn của ánh sáng kích thích đối với kim loại đó.","Công thoát của electron ở bề mặt kim loại đó.","Bước sóng của riêng kim loại đó."],"a":null},{"id":174,"g":6,"c":13,"t":"vl_f","q":"Câu nào SAI ?","o":["Hiện tượng giao thoa ánh sáng.","Hiện tượng quang điện.","Hiệu ứng Compton","Hiện tượng bức xạ nhiệt."],"a":null},{"id":175,"g":6,"c":14,"t":"vl_f","q":"Đối với ánh sáng đơn sắc thích hợp, cường độ dòng quang điện bão hòa...","o":["Tỉ lệ thuận với hiệu điện thế đặt vào anốt và catôt.","Tỉ lệ thuận với cường độ chùm ánh sáng chiếu tới.","Tỉ lệ nghịch với hiệu điện thế đặt vào anốt và catốt","Tỉ lệ nghịch với cường độ chùm ánh sáng chiếu tới."],"a":null},{"id":176,"g":6,"c":15,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Hiện tượng giao thoa ánh sáng","Hiệu ứng Compton","Hiện tượng phân cực ánh sáng","Hiện tượng nhiễu xạ ánh sáng"],"a":null},{"id":177,"g":6,"c":16,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG ?","o":["Hiện tượng quang điện chứng tỏ phôtôn có động lượng.","Hiện tượng phân cực chứng tỏ phôtôn có động lượng.","Hiệu ứng Compton chứng tỏ phôtôn có động lượng.","Hiện tượng bức xạ nhiệt chứng tỏ phôtôn có động lượng."],"a":null},{"id":178,"g":6,"c":17,"t":"vl_f","q":"Công thức của định luật Stephan - Boltzmann có dạng:","o":["R T = σT 4","R T = σT","R T = σT 2","R T = σT 3"],"a":null},{"id":179,"g":6,"c":18,"t":"vl_f","q":"Đối với phôtôn công thức nào sau đây SAI ?","o":["Động lượng của phôtôn: {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_83698d76.gif}}","Khối lượng nghỉ của phôtôn m0 = 0","Khối lượng của phôtôn: {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_aaba3e60.gif}}","Năng lượng của phôtôn: {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_5202dc62.gif}}"],"a":null},{"id":180,"g":6,"c":19,"t":"vl_f","q":"Khi nói về năng lượng của phôtôn công thức nào sau đây SAI?","o":["{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_6eec33da.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_8cfcccfd.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_d602828.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_18feba47.gif}}"],"a":null},{"id":181,"g":6,"c":20,"t":"vl_f","q":"Khi nói về động lượng của phôtôn công thức nào sau đây SAI?","o":["{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_2711b5d6.gif}}","p = mc","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_ce6dd006.gif}}","p = h/ {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_9b42e3a0.gif}}"],"a":null},{"id":182,"g":6,"c":21,"t":"vl_f","q":"Phương trình Einstein cho hiện tượng quang điện có dạng:","o":["{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_5b3eba83.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_e152347d.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_47f99f04.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_b9b59a65.gif}}"],"a":null},{"id":183,"g":6,"c":22,"t":"vl_f","q":"Trong hiện tượng quang điện, công thức nào sau đây ĐÚNG ?","o":["{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_dcfc009d.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_63e773e9.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_4a210f94.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_13d25c60.gif}}"],"a":null},{"id":184,"g":6,"c":23,"t":"vl_f","q":"Trong hiện tượng quang điện, công thức nào sau đây SAI?","o":["{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_2344efee.gif}}","eU h = {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_59a66382.gif}}","eU h = hν -A th","eUh = {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_53391ef0.gif}}"],"a":null},{"id":185,"g":6,"c":24,"t":"vl_f","q":"Trong hiện tượng quang điện, câu nào phát biểu SAI ?","o":["Chừng nào tần số ν của ánh sáng chiếu tới chưa thỏa mãn điều kiện ν > ν0 thì không có dòng quang điện.","Hiệu điện thế hãm Uh phụ thuộc tuyến tính vào tần số của ánh sáng kích thích.","Nếu ánh sáng chiếu tới là một ánh sáng thích hợp thì số electron bị bắn ra khỏi bề mặt catốt trong một đơn vị thời gian tăng theo cường độ của ánh sáng kích thích.","Tần số giới hạn ν0 phụ thuộc cường độ của chùm sáng chiếu tới."],"a":null},{"id":186,"g":6,"c":25,"t":"vl_f","q":"Trong hiện tượng quang điện, câu nào phát biểu SAI ?","o":["Chừng nào bước sóng λ của ánh sáng chiếu tới chưa thỏa mãn điều kiện λ> λ 0 thì không có dòng quang điện ( λ 0 là giới hạn quang điện của kim loại làm catốt).","Cường độ dòng quang điện bão hòa tăng theo cường độ của ánh sáng kích thích.","Hiệu điện thế hãm U h không phụ thuộc vào cường độ của ánh sáng kích thích.","Tần số giới hạn ν 0 phụ thuộc vào bản chất kim loại làm catốt."],"a":null},{"id":187,"g":6,"c":26,"t":"vl_f","q":"Trong hiện tượng quang điện, câu nào phát biểu ĐÚNG ?","o":["Cường độ dòng quang điện bão hòa tăng khi hiệu điện thế giữa anốt và catốt tăng.","Đối với một ánh sáng đơn sắc thích hợp, cường độ dòng quang điện bão hòa tỉ lệ thuận với cường độ của chùm ánh sáng chiếu tới.","Động năng ban đầu cực đại của các quang electron phụ thuộc vào cường độ của chùm ánh sáng kích thích.","Hiệu điện thế hãm phụ thuộc vào cường độ của chùm ánh sáng kích thích."],"a":null},{"id":188,"g":6,"c":27,"t":"vl_f","q":"Câu nào phát biểu ĐÚNG?","o":["Trong hiệu ứng Compton, electrôn tự do hấp thụ hoàn toàn phôtôn đập tới nó.","Hiệu ứng Compton xét sự tán xạ của phôtôn lên các electrôn liên kết chặt chẽ trong các chất.","Hiệu ứng Compton xét sự tán xạ của phôtôn lên các electrôn tự do.","Kết quả đo hiệu ứng Compton phụ thuộc vào bản chất của vật liệu làm bia."],"a":null},{"id":189,"g":6,"c":28,"t":"vl_f","q":"Công thức Compton :","o":["{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_16e7a152.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_a64162d8.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_9701d373.gif}}","{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_6f4786f9.gif}}"],"a":null},{"id":190,"g":6,"c":29,"t":"vl_f","q":"Giới hạn quang điện của kim loại dùng làm catốt của tế bào quang điện λ o =0,6μm. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_b29a9f2a.gif}} . Công thoát của electron khỏi tấm kim loại đó là:","o":["Một kết quả khác","33,125.10 -20 J","33,125.10 -19 J","39,75.10 -20 J"],"a":null},{"id":191,"g":6,"c":30,"t":"vl_f","q":"Công thoát của kim loại dùng làm catốt của tế bào quang điện A=2,48eV. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_6ae6153b.gif}} . Giới hạn quang điện của tấm kim loại đó là:","o":["0,5μm","0,7μm","Một kết quả khác","0,6μm"],"a":null},{"id":192,"g":6,"c":31,"t":"vl_f","q":"{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_b44ba879.gif}} . Động lượng của phôtôn có tần số {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_86d4a8d9.gif}} là","o":["13,25.10 -28 kg.m/s","11.10 -28 kg.m/s","13,25.10 -27 kg.m/s","11.10 -27 kg.m/s"],"a":null},{"id":193,"g":6,"c":32,"t":"vl_f","q":"{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_d9b38cad.gif}} . Khối lượng của phôtôn có tần số {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_ae8ab03a.gif}} là","o":["1,9.10 -36 kg","3,7.10 -36 kg","4,4.10 -36 kg","2,5.10 -36 kg"],"a":null},{"id":194,"g":6,"c":33,"t":"vl_f","q":"{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_d0596055.gif}} . Năng lượng của phôtôn ứng với bước sóng λ=0,5μm là","o":["33,25.10 -20 J","39,75.10 -19 J","39,75.10 -20 J","33,25.10 -19 J"],"a":null},{"id":195,"g":6,"c":34,"t":"vl_f","q":"{{FORMULA:Trắc nghiệm F. Quang lượng tử_html_2b9b4b91.gif}} . Động lượng của phôtôn ứng với bước sóng λ=0,5μm là","o":["13,25.10 -28 kg.m/s","11.10 -28 kg.m/s","13,25.10 -27 kg.m/s","11.10 -27 kg.m/s"],"a":null},{"id":196,"g":6,"c":35,"t":"vl_f","q":"Khi đặt một hiệu điện thế ngược 0,8V lên hai cực của tế bào quang điện thì không có một electron nào đến được anốt của tế bào quang điện đó. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_34042137.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_ccf8fa7.gif}} . Vận tốc ban đầu cực đại của các quang electron bắn ra khỏi catốt là","o":["0,53.106 m/s","0,55.106 m/s","0,51.106 m/s","0,49.106 m/s"],"a":null},{"id":197,"g":6,"c":36,"t":"vl_f","q":"Khi chiếu một bức xạ điện từ đơn sắc bước sóng λ=0,41μm vào catốt của một tế bào quang điện thì có hiện tượng quang điện xảy ra. Để triệt tiêu dòng quang điện người ta đặt một hiệu điện thế ngược là 0,76V. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_d251de23.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_bb0139d3.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_64bf02c9.gif}} .","o":["30,25.10 -20 J","36,32.10 -19 J","36,32.10 -20 J","30,25.10 -19 J"],"a":null},{"id":198,"g":6,"c":37,"t":"vl_f","q":"Giới hạn quang điện của kim loại dùng làm catốt của tế bào quang điện là 0,5μm. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_7eaabe4d.gif}} .","o":["2,14V","0,97V","1,25V","3,1V"],"a":null},{"id":199,"g":6,"c":38,"t":"vl_f","q":"Tế bào quang điện có công thoát A = 2eV, chiếu tới catốt bức xạ có bước sóng đơn sắc λ = 0,3μm. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_2d90f17e.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_e4cc92a.gif}} .","o":["1,425.10 -19 J","3,425.10 -19 J","2,425.10 -19 J","Một giá trị khác"],"a":null},{"id":200,"g":6,"c":39,"t":"vl_f","q":"Khi chiếu một chùm sáng đơn sắc vào một kim loại có hiện tượng quang điện xảy ra. Nếu dùng một hiệu điện thế hãm bằng 3,0 V thì các quang electron không tới anốt được. Cho biết tần số giới hạn của kim loại đó là 6.1014 s -1 , {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_1e57bf1.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_35d07f8f.gif}} .","o":["10,38.1014 s -1","12,34.1014 s -1","17,32.1014 s -1","13,25.1014 s -1"],"a":null},{"id":201,"g":6,"c":40,"t":"vl_f","q":"Phôtôn có bước sóng ban đầu {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_ea97d35d.gif}} đến va chạm với electron tự do và tán xạ theo góc 60 o . Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_a347132c.gif}} . Bước sóng của phôtôn tán xạ sẽ là","o":["4,213.10 -12 m","Một kết quả khác","5,213.10 -12 m","6,213.10 -12 m"],"a":null},{"id":202,"g":6,"c":41,"t":"vl_f","q":"Phôtôn có bước sóng ban đầu {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_9f80bff5.gif}} đến tán xạ với electron tự do. Sau khi tán xạ bước sóng của phôtôn tán xạ tăng thêm Δλ=0,015.10 -10 m. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_69e5ac9a.gif}} .","o":["2,3.10 -14 J","3,3.10 -15 J","2,3.10 -15 J","3,3.10 -14 J"],"a":null},{"id":203,"g":6,"c":42,"t":"vl_f","q":"Phôtôn có bước sóng ban đầu {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_1999fce1.gif}} đến tán xạ với electron tự do. Sau khi tán xạ bước sóng của phôtôn tán xạ tăng thêm Δλ=0,015.10 -10 m. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_af78ae7b.gif}} .","o":["5,22.10 -23 kg m/s","9,11.10 -23 kg m/s","1,1.10 -22 kg m/s","7,34.10 -23 kg m/s"],"a":null},{"id":204,"g":6,"c":43,"t":"vl_f","q":"Giới hạn quang điện của kim loại dùng làm catốt của tế bào quang điện λ o =0,5μm. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_d23bccb4.gif}} . Vận tốc ban đầu cực đại của các quang electron khi catốt được chiếu bằng ánh sáng đơn sắc bước sóng λ=0,25μm là","o":["1,2.106 m/s","0,93.106 m/s","1,2.105 m/s","Một kết quả khác"],"a":null},{"id":205,"g":6,"c":44,"t":"vl_f","q":"Một lá niken có công thoát là 5eV, được chiếu sáng bằng tia tử ngoại có bước sóng là 0,2μm. Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_31ef735a.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_b7689695.gif}} .","o":["5,5.105 m/s","6,5.105 m/s","5,5.106 m/s","Một giá trị khác"],"a":null},{"id":206,"g":6,"c":45,"t":"vl_f","q":"Tia X quang có năng lượng photon 50 keV bị tán xạ Compton trên một bia. Tia tán xạ hợp với tia tới một góc bằng 45 o . Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_a6f54eeb.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_36eb18da.gif}} {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_63b53554.gif}} , 1eV=1,6.10 -19 J.","o":["48,6 keV","Một kết quả khác","4,86 keV","8,36 keV"],"a":null},{"id":207,"g":6,"c":46,"t":"vl_f","q":"Tia X quang có bước sóng 0,40.10 -10 m bị tán xạ Compton trên một kim loại. Cho biết góc tán xạ bằng 90 o . Cho {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_84b10826.gif}} 1eV= 1,6.10 -19 J, {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_483d138c.gif}} .","o":["Một kết quả khác","1,25 keV","0,78 keV","1,78 keV"],"a":null},{"id":208,"g":6,"c":47,"t":"vl_f","q":"Phôtôn ban đầu có năng lượng 0,9 MeV tán xạ trên một electron tự do và thành phôtôn ứng với bức xạ có bước sóng bằng bước sóng Compton. Cho 1eV=1,6.10 -19 J, {{FORMULA:Trắc nghiệm F. Quang lượng tử_html_fc9f7f04.gif}} .","o":["46,26 o","55,33 o","30,19 o","Một kết quả khác"],"a":null},{"id":209,"g":7,"c":1,"t":"vl_g","q":"Câu nào phát biểu ĐÚNG ?","o":["Theo giả thuyết de Broiglie, mọi vi hạt tự do có năng lượng, động lượng xác định đều tương đương với một sóng cầu đơn sắc.","Theo giả thuyết de Broiglie, mọi vi hạt tự do có năng lượng, động lượng xác định đều tương đương với một sóng phẳng đơn sắc.","Theo giả thuyết de Broiglie, mọi vi hạt bất kì đều tương đương với một sóng phẳng đơn sắc.","Theo giả thuyết de Broiglie, mọi vi hạt bất kì đều tương đương với một sóng cầu đơn sắc."],"a":null},{"id":210,"g":7,"c":2,"t":"vl_g","q":"Câu nào phát biểu ĐÚNG ?","o":["Hàm sóng biểu diễn mật độ xác suất tìm thấy vi hạt tại một trạng thái.","Lưỡng tính sóng - hạt của các vi hạt là sự ghép đơn giản của bản chất sóng và bản chất hạt theo quan niệm cổ điển.","Khi vi hạt chuyển động nó vạch ra một đường mà ta gọi là quĩ đạo.","Hàm sóng chỉ cần thỏa mãn hai điều kiện: hữu hạn và liên tục."],"a":null},{"id":211,"g":7,"c":3,"t":"vl_g","q":"Câu nào phát biểu ĐÚNG ?","o":["Tính chất xác suất của hàm sóng chỉ được xét cho một tập hợp các vi hạt mà không được xét cho từng vi hạt riêng lẻ.","Phương trình quĩ đạo của vi hạt là phương trình liên hệ giữa các tọa độ của vật khi nó chuyển động trong không gian.","Trong cơ học lượng tử, vận tốc của vi hạt được xác định bằng đạo hàm của tọa độ theo thời gian (dx/dt)","Trong cơ học lượng tử, có thể chứng minh được khi vận tốc của vi hạt xác định thì vị trí của vi hạt không xác định."],"a":null},{"id":212,"g":7,"c":4,"t":"vl_g","q":"Câu nào phát biểu ĐÚNG ?","o":["Lưỡng tính sóng- hạt của các vi hạt không mâu thuẫn với hệ thức bất định Heisenberg.","Trong cơ học lượng tử, năng lượng của vi hạt được tính bằng tổng động năng và thế năng của nó.","Trong thế giới vi mô vị trí và động lượng của các vi hạt được xác định một cách đồng thời.","{{FORMULA:Trắc nghiệm G. Cơ lượng tử_html_a3b94e55.gif}} tỉ lệ với vận tốc của vi hạt."],"a":null},{"id":213,"g":7,"c":5,"t":"vl_g","q":"h = 6,625.10 -34 Js, m oe = 9,1.10 -31 kg. Bước sóng de Broiglie của electron chuyển động với vận tốc 106 m/s là","o":["5,24 Ǻ","Một giá trị khác","9,2 Ǻ","7,28 Ǻ"],"a":null},{"id":214,"g":7,"c":6,"t":"vl_g","q":"h = 6,625.10 -34 Js, m oe = 9,1.10 -31 kg, 1eV=1,6.10 -19 J. Bước sóng de Broiglie của electron có động năng bằng 1 keV là","o":["2,13 Ǻ","Một giá trị khác","3,92 Ǻ","0,39 Ǻ"],"a":null},{"id":215,"g":7,"c":7,"t":"vl_g","q":"h = 6,625.10 -34 Js, m op = 1,67.10 -27 kg, e = 1,6.10 -19 C. Bước sóng de Broiglie của proton được gia tốc (không vận tốc đầu) bởi hiệu điện thế 1kV là","o":["Một giá trị khác","0,2.10 -12 m","0,9.10 -12 m","0,5.10 -12 m"],"a":null},{"id":216,"g":7,"c":8,"t":"vl_g","q":"Hạt electron không vận tốc ban đầu được gia tốc qua một hiệu điện thế U. Cho h = 6,625.10 -34 Js, m oe = 9,1.10 -31 kg, e = 1,6.10 -19 C. Để electron sau khi gia tốc chuyển động ứng với bước sóng de Broiglie 1Ǻ thì hiệu điện thế U phải bằng","o":["Một giá trị khác","150 V","200 V","100 V"],"a":null},{"id":217,"g":7,"c":9,"t":"vl_g","q":"Electron có bước sóng de Broiglie 6.10 -10 m. Cho h = 6,625.10 -34 Js, m oe = 9,1.10 -31 kg. Vận tốc chuyển động của electron đó là","o":["2,5.106 m/s","Một giá trị khác","1,2.106 m/s","6,3.106 m/s"],"a":null},{"id":218,"g":7,"c":10,"t":"vl_g","q":"Một hạt mang điện được gia tốc bởi hiệu điện thế U = 200 V, có bước sóng de Broiglie 2,02.10 -12 m và điện tích về trị số bằng điện tích của electron. Cho h = 6,625.10 -34 Js, m oe = 9,1.10 -31 kg, e = 1,6.10 -19 C. Khối lượng của hạt đó là","o":["9,1.10 -31 kg","Một giá trị khác","1,68.10 -27 kg","1,24.10 -29 kg"],"a":null},{"id":219,"g":7,"c":11,"t":"vl_g","q":"h = 6,625.10 -34 Js, m oe = 9,1.10 -31 kg, c=3.108 m/s. Electron chuyển động tương đối tính với vận tốc 2.108 m/s, bước sóng de Broiglie của nó sẽ là","o":["2,71.10 -12 m","9,24.10 -12 m","2,71.10 -12 m","6,9.10 -12 m"],"a":null},{"id":220,"g":8,"c":1,"t":"vl_h","q":"Câu nào phát biểu SAI ?","o":["Càng ra xa hạt nhân nguyên tử hiđrô, năng lượng của electron càng giảm.","Năng lượng của electron trong nguyên tử hiđrô lấy những giá trị gián đoạn.","Năng lượng của electron trong nguyên tử hiđrô bị lượng tử hóa.","Bước sóng ngắn nhất mà nguyên tử hiđrô có thể phát ra ứng với sự nhảy của nguyên tử từ mức E ∞ (n = ∞) về mức E 1 (n=1)"],"a":null},{"id":221,"g":8,"c":2,"t":"vl_h","q":"Năng lượng ion hóa của nguyên tử hiđrô là...","o":["Năng lượng được giải phóng khi electron chuyển từ mức E ∞ (n = ∞) về mức E 1 (n=1)","Năng lượng cần thiết để đưa electron từ mức E 1 (n=1) đến mức E ∞ (n = ∞)","Năng lượng ứng với n = ∞","Năng lượng ứng với n = 1"],"a":null},{"id":222,"g":8,"c":3,"t":"vl_h","q":"Trong quang phổ của nguyên tử Hiđrô, dãy Lyman ứng với sự chuyển của electron từ các quỹ đạo cao về quỹ đạo:","o":["N","L","M","K"],"a":null},{"id":223,"g":8,"c":4,"t":"vl_h","q":"Trong quang phổ của nguyên tử Hiđrô, dãy Balmer ứng với sự chuyển của electron từ các quỹ đạo cao về quỹ đạo:","o":["N","M","L","K"],"a":null},{"id":224,"g":8,"c":5,"t":"vl_h","q":"Câu nào ĐÚNG ?","o":["Nguyên tử phát ra phôtôn có bước sóng {{FORMULA:Trắc nghiệm H. Nguyên tử_html_baa8a372.gif}} .","Nguyên tử phát ra một vạch trong dãy Paschen","Nguyên tử phát ra một phôtôn có năng lượng ε = E M - E L .","Nguyên tử phát ra một vạch trong dãy Lyman."],"a":null},{"id":225,"g":8,"c":6,"t":"vl_h","q":"R là hằng số Rydberg, h là hằng số Planck, n là số lượng tử chính. Biểu thức năng lượng của electron trong nguyên tử hiđrô là:","o":["{{FORMULA:Trắc nghiệm H. Nguyên tử_html_697b2555.gif}}","{{FORMULA:Trắc nghiệm H. Nguyên tử_html_6197b948.gif}}","{{FORMULA:Trắc nghiệm H. Nguyên tử_html_c4c8b781.gif}}","{{FORMULA:Trắc nghiệm H. Nguyên tử_html_c05ac967.gif}}"],"a":null},{"id":226,"g":8,"c":7,"t":"vl_h","q":"R là hằng số Rydberg, h là hằng số Planck, n và n’ là số lượng tử chính. Công thức nào sau đây ĐÚNG ?","o":["{{FORMULA:Trắc nghiệm H. Nguyên tử_html_99b7854.gif}}","{{FORMULA:Trắc nghiệm H. Nguyên tử_html_cc6b84d1.gif}}","{{FORMULA:Trắc nghiệm H. Nguyên tử_html_ed41a8fd.gif}}","{{FORMULA:Trắc nghiệm H. Nguyên tử_html_68015f97.gif}}"],"a":null},{"id":227,"g":8,"c":8,"t":"vl_h","q":"R=3,27.1015 s -1 , c = 3.108 m/s. Bước sóng của vạch quang phổ thứ hai trong dãy Balmer trong nguyên tử Hiđrô là","o":["Một giá trị khác","0,437.10 -6 m","1,88.10 -6 m","0,49.10 -6 m"],"a":null},{"id":228,"g":8,"c":9,"t":"vl_h","q":"R=3,27.1015 s -1 , c = 3.108 m/s. Bước sóng lớn nhất trong dãy Lyman của quang phổ Hiđrô là","o":["1,22.10 -7 m","0,92.10 -7 m","0,49.10 -6 m","Một giá trị khác"],"a":null},{"id":229,"g":8,"c":10,"t":"vl_h","q":"R=3,27.1015 s -1 , c = 3.108 m/s. Bước sóng nhỏ nhất trong dãy Lyman của quang phổ Hiđrô là","o":["Một giá trị khác","0,49.10 -6 m","1,22.10 -7 m","0,92.10 -7 m"],"a":null}];
+
+    const TOPICS = [{"id":"mock50","badge":"Thi thử như thi thật • 50 câu / 45 phút","highlightMock":true,"isMock":true,"title":"Đề thi thử ngẫu nhiên: 50 câu trong bộ 229 câu","desc":"Bốc ngẫu nhiên 50 câu hỏi từ ngân hàng 229 câu, trộn câu hỏi và đáp án, đếm ngược 45 phút."},{"id":"vl_a","badge":"A. Dao động","title":"A. Dao động","desc":"47 câu hỏi trắc nghiệm"},{"id":"vl_b","badge":"B. Giao thoa","title":"B. Giao thoa","desc":"48 câu hỏi trắc nghiệm"},{"id":"vl_c","badge":"C. Nhiễu xạ","title":"C. Nhiễu xạ","desc":"26 câu hỏi trắc nghiệm"},{"id":"vl_d","badge":"D. Phân cực","title":"D. Phân cực","desc":"28 câu hỏi trắc nghiệm"},{"id":"vl_e","badge":"E. Thuyết tương đối","title":"E. Thuyết tương đối","desc":"12 câu hỏi trắc nghiệm"},{"id":"vl_f","badge":"F. Quang lượng tử","title":"F. Quang lượng tử","desc":"47 câu hỏi trắc nghiệm"},{"id":"vl_g","badge":"G. Cơ lượng tử","title":"G. Cơ lượng tử","desc":"11 câu hỏi trắc nghiệm"},{"id":"vl_h","badge":"H. Nguyên tử","title":"H. Nguyên tử","desc":"10 câu hỏi trắc nghiệm"},{"id":"all","badge":"Tổng ôn toàn bộ • 229 câu","highlight":true,"title":"Tổng hợp tất cả 229 câu","desc":"Làm trọn bộ 229 câu hỏi của 8 chủ đề Vật lý 2-3."}];
+
+    const MOCK_DURATION_SEC = 45 * 60; // 45 phút cho đề 50 câu
+
+    let currentTopic = null;
+    let activeList = [];
+    let userAnswers = {};
+    let answerOverrides = {};
+    let flaggedSet = new Set();
+    let isSubmitted = false;
+    let currentFilter = 'all';
+    let timerSec = 0;
+    let timerInterval = null;
+    let questionOverrides = {};
+
+    function isMockMode() {
+      return currentTopic && currentTopic.id === 'mock50';
+    }
+
+    function canEditQuestionAnswers(topicId) {
+      return /^g[1-6]$/.test(topicId || '') || topicId === 'special' || /^vl_[a-h]$/.test(topicId || '');
+    }
+
+    function loadAnswerOverrides(topicId) {
+      if (!canEditQuestionAnswers(topicId)) return {};
+      try {
+        const saved = JSON.parse(localStorage.getItem('ktct_answer_edits_' + topicId) || '{}');
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
+        throw new Error('Dữ liệu đáp án đã sửa không hợp lệ.');
+      } catch (error) {
+        console.error('Không thể tải đáp án đã sửa:', error);
+        alert('Không thể tải đáp án đã sửa. Đang dùng đáp án gốc.');
+        return {};
+      }
+    }
+
+    function loadQuestionOverrides() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ktct_question_edits') || '{}');
+        if (!saved || typeof saved !== 'object' || Array.isArray(saved)
+          || Object.values(saved).some(value => !value || typeof value.q !== 'string')) {
+          throw new Error('Dữ liệu câu hỏi đã sửa không hợp lệ.');
+        }
+        return saved;
+      } catch (error) {
+        console.error('Không thể tải câu hỏi đã sửa:', error);
+        alert('Không thể tải câu hỏi đã sửa. Đang dùng nội dung gốc.');
+        return {};
+      }
+    }
+
+    function getCorrectAnswerIndexes(question) {
+      if (question.type === 'essay') return [];
+      const saved = answerOverrides[question.id];
+      if (Number.isInteger(saved) && saved >= 0 && saved < question.o.length) return [saved];
+      if (question.a !== undefined && question.a !== null) {
+        if (!Number.isInteger(question.a) || question.a < 0
+          || !Array.isArray(question.o) || question.a >= question.o.length) {
+          throw new Error(`Đáp án nhúng không hợp lệ cho ${question.t}, câu ${question.c}.`);
+        }
+        return [question.a];
+      }
+
+      const topicAnswers = ANSWER_KEYS[question.t];
+      const answerKey = topicAnswers && topicAnswers[question.c - 1];
+      if (!answerKey) throw new Error(`Thiếu đáp án cho ${question.t}, câu ${question.c}.`);
+      const indexes = answerKey.split(',').map(letter => 'abcd'.indexOf(letter));
+      if (indexes.some(index => index < 0 || index >= question.o.length)) {
+        throw new Error(`Đáp án không hợp lệ cho ${question.t}, câu ${question.c}.`);
+      }
+      return [...new Set(indexes)];
+    }
+
+    function isCorrectOption(question, optionIndex) {
+      return Array.isArray(question.dispAns) && question.dispAns.includes(optionIndex);
+    }
+
+    function isInstantCheckActive() {
+      if (isMockMode()) return false;
+      return document.getElementById('optInstantCheck').checked;
+    }
+
+    function getTopicQuestions(topicId) {
+      if (topicId === 'all') return [...QUESTIONS];
+      if (topicId === 'mock50') {
+        return QUESTIONS.filter(q => q.type !== 'essay');
+      }
+      return QUESTIONS.filter(q => q.t === topicId);
+    }
+
+    function getMockExamQuestions() {
+      const selfStudyPool = QUESTIONS.filter(q => q.label && q.type === 'mcq');
+      const otherPool = QUESTIONS.filter(q => !q.label && q.type !== 'essay');
+      const selfStudyCount = 33;
+      const otherCount = 17;
+      if (selfStudyPool.length < selfStudyCount || otherPool.length < otherCount) {
+        throw new Error('Không đủ câu hỏi để tạo đề thi thử theo tỉ lệ đã đặt.');
+      }
+      return [
+        ...shuffleArray(selfStudyPool).slice(0, selfStudyCount),
+        ...shuffleArray(otherPool).slice(0, otherCount)
+      ];
+    }
+
+    function renderHome() {
+      const grid = document.getElementById('topicsGrid');
+      grid.innerHTML = '';
+      TOPICS.forEach(tp => {
+        const qs = getTopicQuestions(tp.id);
+        const countText = tp.id === 'mock50' ? '50 câu ngẫu nhiên / 45 phút' : `${qs.length} câu hỏi`;
+        const saved = tp.id === 'mock50' ? {} : loadSavedProgress(tp.id);
+        const doneCount = Object.keys(saved).length;
+        const card = document.createElement('div');
+        card.className = 'topic-card'
+          + (tp.highlight ? ' highlight' : '')
+          + (tp.highlightMock ? ' highlight-mock' : '');
+        card.innerHTML = `
+      <div>
+        <span class="topic-badge">${tp.badge}</span>
+        <h3>${tp.title}</h3>
+        <p>${tp.desc}</p>
+      </div>
+      <div>
+        <div class="topic-meta">
+          <span class="count-pill">${countText}</span>
+          ${tp.id === 'mock50'
+            ? `<span style="color:var(--muted);font-size:12px;">Tạo đề mới mỗi lần vào</span>`
+            : (doneCount > 0 ? `<span class="progress-mini">Đã làm ${doneCount}/${qs.length}</span>` : `<span style="color:var(--muted);font-size:12px;">Chưa làm</span>`)
+          }
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:12px;" onclick="startTopic('${tp.id}')">
+          ${tp.id === 'mock50' ? 'Bắt đầu thi thử 50 câu →' : 'Vào làm bài →'}
+        </button>
+      </div>
+    `;
+        grid.appendChild(card);
+      });
+    }
+
+    function loadSavedProgress(topicId) {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ktct_ans_' + topicId) || '{}');
+        if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+        QUESTIONS.forEach(question => {
+          if (question.t === topicId && question.type === 'mcq'
+            && saved[question.id] !== undefined && !Number.isInteger(saved[question.id])) {
+            delete saved[question.id];
+          }
+        });
+        return saved;
+      } catch (e) { return {}; }
+    }
+
+    function saveProgress() {
+      if (!currentTopic || isMockMode()) return;
+      try {
+        localStorage.setItem('ktct_ans_' + currentTopic.id, JSON.stringify(userAnswers));
+      } catch (e) { }
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startTopic(topicId) {
+      currentTopic = TOPICS.find(t => t.id === topicId);
+      const isMock = topicId === 'mock50';
+
+      // Bật giao diện đơn giản, không màu mè CHỈ KHI thi thử 50 câu
+      if (isMock) {
+        document.body.classList.add('mock-exam-theme');
+      } else {
+        document.body.classList.remove('mock-exam-theme');
+      }
+
+      const shuffleQ = isMock ? true : document.getElementById('optShuffleQ').checked;
+      const shuffleOpt = isMock ? true : document.getElementById('optShuffleOpt').checked;
+
+      let pool = isMock ? getMockExamQuestions() : getTopicQuestions(topicId);
+      if (shuffleQ) pool = shuffleArray(pool);
+      if (isMock) pool = pool.slice(0, 50);
+      const canEditAnswers = canEditQuestionAnswers(topicId);
+      answerOverrides = canEditAnswers ? loadAnswerOverrides(topicId) : {};
+      questionOverrides = loadQuestionOverrides();
+
+      activeList = pool.map(q => {
+        const question = { ...q, ...(questionOverrides[q.id] || {}) };
+        const correctAnswers = getCorrectAnswerIndexes(question);
+        if (!shuffleOpt) {
+          const displayQuestion = { ...question, dispOpts: [...question.o], dispAns: correctAnswers };
+          if (canEditAnswers) displayQuestion.dispOptIndexes = question.o.map((_, index) => index);
+          return displayQuestion;
+        }
+        const indices = shuffleArray(question.o.map((_, i) => i));
+        const displayQuestion = {
+          ...question,
+          dispOpts: indices.map(i => question.o[i]),
+          dispAns: correctAnswers.map(index => indices.indexOf(index))
+        };
+        if (canEditAnswers) displayQuestion.dispOptIndexes = indices;
+        return displayQuestion;
+      });
+
+      userAnswers = (isMock || shuffleOpt) ? {} : loadSavedProgress(topicId);
+      flaggedSet = new Set();
+      isSubmitted = false;
+      currentFilter = 'all';
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('examView').classList.remove('hidden');
+      document.getElementById('examTopActions').style.display = 'flex';
+      document.getElementById('headerTitle').textContent = currentTopic.title;
+      document.getElementById('headerSub').textContent = isMock
+        ? 'Đề thi thử 50 câu ngẫu nhiên • Thời gian làm bài 45 phút'
+        : `${activeList.length} câu hỏi • Chế độ luyện tập`;
+      document.getElementById('paletteTopicName').textContent = isMock ? 'Phiếu trả lời (50 câu)' : currentTopic.title;
+      document.getElementById('searchInput').value = '';
+
+      const mockNotice = document.getElementById('mockExamNotice');
+      const essayNotice = document.getElementById('essayNotice');
+      const btnReset = document.getElementById('btnResetTopic');
+      essayNotice.classList.toggle('hidden', !activeList.some(q => q.type === 'essay'));
+      if (isMock) {
+        mockNotice.classList.remove('hidden');
+        btnReset.textContent = 'Đổi đề khác';
+      } else {
+        mockNotice.classList.add('hidden');
+        btnReset.textContent = 'Làm lại';
+      }
+
+      startTimer();
+      updateFilterButtons();
+      renderPalette();
+      renderQuestions();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function generateNewMock50() {
+      if (!isSubmitted && Object.keys(userAnswers).length > 0) {
+        if (!confirm('Tạo đề 50 câu ngẫu nhiên mới sẽ làm mới bài làm hiện tại. Tiếp tục?')) return;
+      }
+      startTopic('mock50');
+    }
+
+    function backToHome() {
+      if (isMockMode() && !isSubmitted && Object.keys(userAnswers).length > 0) {
+        if (!confirm('Bạn đang làm đề thi thử 50 câu và chưa nộp bài. Bạn có chắc muốn thoát?')) return;
+      }
+      stopTimer();
+      document.body.classList.remove('mock-exam-theme');
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('examTopActions').style.display = 'none';
+      document.getElementById('headerTitle').textContent = 'Ngân Hàng Trắc Nghiệm Vật Lý 2-3';
+      document.getElementById('headerSub').textContent = 'Ngân hàng 354 câu hỏi Vật lý 2-3';
+      renderHome();
+    }
+
+    function startTimer() {
+      stopTimer();
+      const box = document.getElementById('timerBox');
+      box.classList.remove('urgent');
+
+      if (isMockMode()) {
+        timerSec = MOCK_DURATION_SEC;
+        document.getElementById('timerLabel').textContent = 'Còn lại:';
+        updateTimerText();
+        timerInterval = setInterval(() => {
+          timerSec--;
+          if (timerSec <= 300) box.classList.add('urgent');
+          if (timerSec <= 0) {
+            timerSec = 0;
+            updateTimerText();
+            alert('Đã hết thời gian 45 phút làm bài! Hệ thống tự động nộp bài.');
+            submitExam();
+            return;
+          }
+          updateTimerText();
+        }, 1000);
+      } else {
+        timerSec = 0;
+        document.getElementById('timerLabel').textContent = '⏱';
+        updateTimerText();
+        timerInterval = setInterval(() => {
+          timerSec++;
+          updateTimerText();
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      updateFilterButtons();
+      renderQuestions();
+    }
+
+    function updateFilterButtons() {
+      const map = {
+        all: 'filterAllBtn',
+        unanswered: 'filterUnansBtn',
+        wrong: 'filterWrongBtn',
+        flagged: 'filterFlagBtn'
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (k === currentFilter) {
+          el.classList.remove('btn-outline');
+          el.classList.add('btn-primary');
+        } else {
+          el.classList.remove('btn-primary');
+          el.classList.add('btn-outline');
+        }
+      });
+    }
+
+    function formatQuestionHtml(qText) {
+      const lines = qText.split('\n');
+      if (lines.length === 1) return `<div class="q-text">${formatFormulaHtml(qText)}</div>`;
+      const title = formatFormulaHtml(lines[0]);
+      const code = formatFormulaHtml(lines.slice(1).join('\n'));
+      return `<div class="q-text">${title}</div><div class="code-block">${code}</div>`;
+    }
+
+    function formatExerciseHtml(text) {
+      return text.split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map((line, index) =>
+          `<div class="exercise-part${index === 0 ? ' exercise-prompt' : ''}">${formatFormulaHtml(line)}</div>`
+        )
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function normalizePhysicsText(value) {
+      const superscripts = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      const subscripts = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+      let text = String(value)
+        .replace(/(\d+(?:,\d+)?)\s*\.\s*10\s*-\s*(\d+)/g, (_, coefficient, exponent) =>
+          `${coefficient} × 10${`-${exponent}`.replace(/[0-9-]/g, character => superscripts[character])}`)
+        .replace(/\b10\s*-\s*(\d+)\b/g, (_, exponent) =>
+          `10${`-${exponent}`.replace(/[0-9-]/g, character => superscripts[character])}`)
+        .replace(/(\d+(?:,\d+)?)\s*\.\s*10(\d+)\b/g, (_, coefficient, exponent) =>
+          `${coefficient} × 10${exponent.replace(/[0-9]/g, digit => superscripts[digit])}`)
+        .replace(/σ\s*T\s+([0-9])\b/g, (_, exponent) =>
+          `σT${superscripts[exponent]}`);
+
+      text = text.replace(/(^|[^\p{L}])([\p{L}])\s+([0-9])(?!\p{N})/gu, (_, prefix, symbol, digit) =>
+        `${prefix}${symbol}${subscripts[digit]}`);
+
+      return text
+        .replace(/(^|[^\p{L}])E\s+e\b/gu, '$1Eₑ')
+        .replace(/(^|[^\p{L}])E\s+m\b/gu, '$1Eₘ')
+        .replace(/(^|[^\p{L}])m\s+oe\b/gu, '$1m₀ₑ')
+        .replace(/(^|[^\p{L}])A\s+th\b/gu, '$1Aₜₕ')
+        .replace(/(^|[^\p{L}])U\s+h\b/gu, '$1Uₕ')
+        .replace(/(^|[^\p{L}])R\s+T(?=\s*=)/gu, '$1Rₜ')
+        .replace(/\bR\s*#\s*0\b/g, 'R ≠ 0');
+    }
+
+    function formatFormulaHtml(text) {
+      const escaped = normalizePhysicsText(text);
+      const formulaPattern = /\{\{FORMULA:([^}]+)\}\}/g;
+      let html = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = formulaPattern.exec(escaped)) !== null) {
+        html += escapeHtml(escaped.slice(lastIndex, match.index));
+        html += `<img class="formula-image" src="vl2-formulas/${match[1]}" alt="Công thức">`;
+        lastIndex = formulaPattern.lastIndex;
+      }
+      html += escapeHtml(escaped.slice(lastIndex));
+      return html;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const instant = isInstantCheckActive();
+      const letters = ['A', 'B', 'C', 'D'];
+      const canEditAnswers = currentTopic && canEditQuestionAnswers(currentTopic.id);
+
+      const filtered = activeList.filter(q => {
+        const chosen = userAnswers[q.id];
+        const hasAns = chosen !== undefined;
+        if (currentFilter === 'unanswered' && hasAns) return false;
+        if (currentFilter === 'wrong' && (!hasAns || !q.dispAns.length || isCorrectOption(q, chosen))) return false;
+        if (currentFilter === 'flagged' && !flaggedSet.has(q.id)) return false;
+        if (keyword) {
+          const hay = (q.q + ' ' + q.dispOpts.join(' ')).toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="question-card" style="text-align:center;color:var(--muted);padding:40px;">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const displayIdx = activeList.indexOf(q) + 1;
+        const chosen = userAnswers[q.id];
+        const hasCorrectAnswer = Array.isArray(q.dispAns) && q.dispAns.length > 0;
+        const showGrade = hasCorrectAnswer && (isSubmitted || (instant && chosen !== undefined));
+        const isFlagged = flaggedSet.has(q.id);
+        const isEssay = q.type === 'essay';
+        const questionTag = isEssay
+          ? `Tự luận • Câu ${q.label}`
+          : (q.label
+            ? `Chương ${q.g} • Câu ${q.label}`
+            : (q.t === 'special' ? `Câu hỏi đặc biệt • Câu ${q.c}` : `Chương ${q.g} • Câu ${q.c}`));
+
+        const optsHtml = q.dispOpts.map((opt, oIdx) => {
+          let cls = 'option-item';
+          if (showGrade) {
+            if (isCorrectOption(q, oIdx)) cls += ' correct';
+            else if (chosen === oIdx) cls += ' wrong';
+          } else if (chosen === oIdx) {
+            cls += ' selected';
+          }
+          return `
+        <div class="${cls}" onclick="selectOption(${q.id}, ${oIdx})">
+          <div class="opt-letter">${letters[oIdx]}</div>
+          <div class="opt-text">${formatFormulaHtml(opt)}</div>
+        </div>
+      `;
+        }).join('');
+        const questionHtml = isEssay || q.type === 'mcq' ? formatExerciseHtml(q.q) : formatQuestionHtml(q.q);
+        const responseHtml = isEssay ? `
+          <label class="essay-answer-label" for="essay_answer_${q.id}">Lời giải của bạn</label>
+          <textarea class="essay-answer" id="essay_answer_${q.id}" rows="5"
+            placeholder="Nhập lời giải (chưa được chấm)"
+            oninput="setEssayAnswer(${q.id}, this.value)"${isSubmitted ? ' disabled' : ''}>${escapeHtml(typeof chosen === 'string' ? chosen : '')}</textarea>
+        ` : '';
+        const optionsHtml = isEssay ? '' : `<div class="options-list">${optsHtml}</div>`;
+
+        return `
+      <div class="question-card" id="qcard_${q.id}">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-num">Câu ${displayIdx}</span>
+            <span class="q-tag">${questionTag}</span>
+          </div>
+          <div class="q-actions">
+            <button class="flag-btn edit-question-btn" onclick="editQuestion(${q.id})">✏️ Sửa câu hỏi</button>
+            ${canEditAnswers ? `
+            <button class="flag-btn edit-answer-btn" onclick="editCorrectAnswer(${q.id})">✏️ Sửa</button>
+            ` : ''}
+            <button class="flag-btn ${isFlagged ? 'flagged' : ''}" onclick="toggleFlag(${q.id})">
+              ${isFlagged ? '🚩 Đã đánh dấu' : '🏳 Đánh dấu'}
+            </button>
+          </div>
+        </div>
+        ${questionHtml}
+        ${optionsHtml}
+        ${responseHtml}
+      </div>
+    `;
+      }).join('');
+    }
+
+    function setEssayAnswer(qId, value) {
+      if (isSubmitted) return;
+      if (value.trim()) userAnswers[qId] = value;
+      else delete userAnswers[qId];
+      saveProgress();
+      renderPalette();
+      updateStats();
+    }
+
+    function selectOption(qId, optIdx) {
+      if (isSubmitted) return;
+      const wasUnanswered = (userAnswers[qId] === undefined);
+      userAnswers[qId] = optIdx;
+      saveProgress();
+      renderQuestions();
+      renderPalette();
+      updateStats();
+
+      // Tự động nộp bài khi đã trả lời hết câu hỏi.
+      if (wasUnanswered && activeList.length > 0 && !activeList.some(q => q.type === 'essay')) {
+        const allAnswered = activeList.every(q => userAnswers[q.id] !== undefined);
+        if (allAnswered) {
+          setTimeout(() => {
+            if (!isSubmitted && activeList.every(q => userAnswers[q.id] !== undefined)) {
+              submitExam();
+            }
+          }, 450);
+        }
+      }
+    }
+
+    function toggleFlag(qId) {
+      if (flaggedSet.has(qId)) flaggedSet.delete(qId);
+      else flaggedSet.add(qId);
+      renderQuestions();
+      renderPalette();
+    }
+
+    function editQuestion(qId) {
+      const question = activeList.find(q => q.id === qId);
+      if (!question) return;
+
+      const updatedText = prompt('Nhập nội dung câu hỏi mới:', question.q);
+      if (updatedText === null) return;
+      if (!updatedText.trim()) {
+        alert('Nội dung câu hỏi không được để trống.');
+        return;
+      }
+
+      const updatedOverrides = {
+        ...questionOverrides,
+        [question.id]: { ...(questionOverrides[question.id] || {}), q: updatedText.trim() }
+      };
+      try {
+        localStorage.setItem('ktct_question_edits', JSON.stringify(updatedOverrides));
+      } catch (error) {
+        console.error('Không thể lưu câu hỏi đã sửa:', error);
+        alert('Không thể lưu câu hỏi đã sửa trên trình duyệt này.');
+        return;
+      }
+
+      questionOverrides = updatedOverrides;
+      question.q = updatedText.trim();
+      renderQuestions();
+    }
+
+    function editCorrectAnswer(qId) {
+      if (!currentTopic || !canEditQuestionAnswers(currentTopic.id)) return;
+      const question = activeList.find(q => q.id === qId);
+      if (!question || !Array.isArray(question.dispOptIndexes)) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const choices = question.dispOpts
+        .map((option, index) => `${letters[index]}. ${normalizePhysicsText(option)}`)
+        .join('\n');
+      const selected = prompt(
+        `Nhập đáp án đúng mới (A-D):\n${choices}`,
+        letters[question.dispAns[0]]
+      );
+      if (selected === null) return;
+
+      const displayIndex = letters.indexOf(selected.trim().toUpperCase());
+      if (displayIndex < 0 || displayIndex >= question.dispOptIndexes.length) {
+        alert('Đáp án không hợp lệ. Hãy nhập A, B, C hoặc D.');
+        return;
+      }
+
+      const updatedOverrides = {
+        ...answerOverrides,
+        [question.id]: question.dispOptIndexes[displayIndex]
+      };
+      try {
+        localStorage.setItem(
+          'ktct_answer_edits_' + currentTopic.id,
+          JSON.stringify(updatedOverrides)
+        );
+      } catch (error) {
+        console.error('Không thể lưu đáp án đã sửa:', error);
+        alert('Không thể lưu đáp án đã sửa trên trình duyệt này.');
+        return;
+      }
+
+      answerOverrides = updatedOverrides;
+      question.dispAns = [displayIndex];
+      renderQuestions();
+      renderPalette();
+      updateStats();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      const instant = isInstantCheckActive();
+      grid.innerHTML = activeList.map((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const hasCorrectAnswer = Array.isArray(q.dispAns) && q.dispAns.length > 0;
+        const showGrade = hasCorrectAnswer && (isSubmitted || (instant && chosen !== undefined));
+        let cls = 'p-btn';
+        if (showGrade && chosen !== undefined) {
+          cls += isCorrectOption(q, chosen) ? ' correct' : ' wrong';
+        } else if (chosen !== undefined) {
+          cls += ' answered';
+        }
+        if (flaggedSet.has(q.id)) cls += ' flagged';
+        return `<button class="${cls}" onclick="scrollToQuestion(${q.id})">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function scrollToQuestion(qId) {
+      let el = document.getElementById('qcard_' + qId);
+      if (!el) {
+        currentFilter = 'all';
+        document.getElementById('searchInput').value = '';
+        updateFilterButtons();
+        renderQuestions();
+        el = document.getElementById('qcard_' + qId);
+      }
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateStats() {
+      let done = 0;
+      let right = 0;
+      activeList.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          done++;
+          if (isCorrectOption(q, userAnswers[q.id])) right++;
+        }
+      });
+      document.getElementById('statDone').textContent = done;
+      document.getElementById('statTotal').textContent = activeList.length;
+
+      const correctWrap = document.getElementById('statCorrectWrap');
+      if (isMockMode() && !isSubmitted) {
+        correctWrap.style.visibility = 'hidden';
+      } else {
+        correctWrap.style.visibility = 'visible';
+        document.getElementById('statCorrect').textContent = right;
+      }
+    }
+
+    function confirmAndSubmit() {
+      if (isSubmitted) {
+        document.getElementById('resultModal').classList.add('show');
+        return;
+      }
+      const unanswered = activeList.length - Object.keys(userAnswers).length;
+      if (isMockMode() && unanswered > 0) {
+        if (!confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài không?`)) return;
+      }
+      submitExam();
+    }
+
+    function submitExam() {
+      isSubmitted = true;
+      stopTimer();
+      renderQuestions();
+      renderPalette();
+      updateStats();
+
+      let right = 0, wrong = 0, skip = 0;
+      activeList.filter(q => Array.isArray(q.dispAns) && q.dispAns.length > 0).forEach(q => {
+        const c = userAnswers[q.id];
+        if (c === undefined) skip++;
+        else if (isCorrectOption(q, c)) right++;
+        else wrong++;
+      });
+      const gradedTotal = activeList.filter(q => Array.isArray(q.dispAns) && q.dispAns.length > 0).length;
+      const score10 = gradedTotal ? ((right / gradedTotal) * 10).toFixed(2) : '—';
+      document.getElementById('resScore10').textContent = score10;
+      document.getElementById('resTopicLabel').textContent = currentTopic.title;
+      document.getElementById('resRight').textContent = right;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resSkip').textContent = skip;
+      document.getElementById('resultModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').classList.remove('show');
+    }
+
+
+    function retryWrongQuestions() {
+      if (isMockMode() && !isSubmitted) {
+        alert('Đang ở chế độ Thi thử 50 câu (ẩn đáp án). Hãy bấm "Nộp bài" trước để xem và làm lại các câu sai!');
+        return;
+      }
+      const wrongQs = activeList.filter(q => q.dispAns.length > 0
+        && userAnswers[q.id] !== undefined
+        && !isCorrectOption(q, userAnswers[q.id]));
+      if (wrongQs.length === 0) {
+        alert('Hiện tại không có câu nào làm sai!');
+        return;
+      }
+
+      activeList = wrongQs.map(q => ({ ...q }));
+      activeList.forEach(q => {
+        delete userAnswers[q.id];
+      });
+      isSubmitted = false;
+      currentFilter = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('headerSub').textContent = `Đang luyện lại ${activeList.length} câu làm sai`;
+      document.getElementById('paletteTopicName').textContent = `Làm lại câu sai (${activeList.length} câu)`;
+
+      if (isMockMode()) {
+        document.body.classList.remove('mock-exam-theme');
+        document.getElementById('mockExamNotice').classList.add('hidden');
+        currentTopic = { ...currentTopic, id: 'retry_wrong', title: 'Ôn lại câu sai (' + activeList.length + ' câu)' };
+      }
+
+      startTimer();
+      updateFilterButtons();
+      renderPalette();
+      renderQuestions();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCurrentTopic() {
+      if (isMockMode()) {
+        generateNewMock50();
+        return;
+      }
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ đáp án đã chọn của chủ đề này để làm lại từ đầu?')) return;
+      if (currentTopic.id === 'retry_wrong') {
+        startTopic('mock50');
+        return;
+      }
+      localStorage.removeItem('ktct_ans_' + currentTopic.id);
+      startTopic(currentTopic.id);
+    }
+
+    renderHome();
+  </script>
+  <script src="demo-exam-data.js"></script>
+  <script src="self-study-exercises.js"></script>
+</body>
+
+</html>
